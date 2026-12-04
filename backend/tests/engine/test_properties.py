@@ -15,7 +15,6 @@ from collections.abc import Sequence
 
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
-
 from ripple.config import EngineConfig, default_engine_config, default_rules
 from ripple.domain.canonical import canonical_hash
 from ripple.domain.model import (
@@ -70,7 +69,9 @@ def oracle(
                             continue
                         s = mul(score, t.coef)
                         if f.use_strength:
-                            s = mul(s, e.strength if e.strength is not None else rules.unknown_strength)
+                            s = mul(
+                                s, e.strength if e.strength is not None else rules.unknown_strength
+                            )
                         if s < cfg.min_impact:
                             continue
                         key = (r, t.to)
@@ -97,8 +98,15 @@ def random_graph(draw: st.DrawFn) -> BaseGraph:
     edges: list[EdgeRecord] = []
     if draw(st.booleans()):
         for i in range(n - 1):  # n{i+1} depends strongly on n{i}
-            edges.append(EdgeRecord(f"c{i:02d}", names[i + 1], names[i], RelationType.DEPENDS_ON,
-                                    draw(st.sampled_from([800_000, 900_000, 1_000_000]))))
+            edges.append(
+                EdgeRecord(
+                    f"c{i:02d}",
+                    names[i + 1],
+                    names[i],
+                    RelationType.DEPENDS_ON,
+                    draw(st.sampled_from([800_000, 900_000, 1_000_000])),
+                )
+            )
     m = draw(st.integers(min_value=0 if edges else 1, max_value=12))
     for i in range(m):
         s = draw(st.sampled_from(names))
@@ -133,7 +141,9 @@ def test_raising_depth_never_removes_or_lowers(g: BaseGraph, data: st.DataObject
     seed = data.draw(st.sampled_from(list(g.node_ids())))
     prev: dict[str, int] = {}
     for d in range(1, 7):
-        r = analyze_change(g, ChangeSpec(ChangeKind.REMOVE, (seed,)), RULES, CFG.with_overrides(max_depth=d))
+        r = analyze_change(
+            g, ChangeSpec(ChangeKind.REMOVE, (seed,)), RULES, CFG.with_overrides(max_depth=d)
+        )
         cur = {i.id: i.score for i in r.impacted}
         for k, v in prev.items():
             assert k in cur and cur[k] >= v
@@ -239,16 +249,30 @@ def chain_with_shortcuts(draw: st.DrawFn) -> tuple[BaseGraph, int]:
     names = [f"n{i}" for i in range(n)]
     ents = [EntityRecord(x, x, EntityType.SYSTEM) for x in names]
     edges = [
-        EdgeRecord(f"c{i}", names[i + 1], names[i], RelationType.DEPENDS_ON,
-                   draw(st.sampled_from([900_000, 950_000, 1_000_000])))
+        EdgeRecord(
+            f"c{i}",
+            names[i + 1],
+            names[i],
+            RelationType.DEPENDS_ON,
+            draw(st.sampled_from([900_000, 950_000, 1_000_000])),
+        )
         for i in range(n - 1)
     ]
     for j in range(draw(st.integers(1, 3))):
         hi = draw(st.integers(2, n - 1))
         lo = draw(st.integers(0, hi - 2))
-        rel = draw(st.sampled_from([RelationType.DEPENDS_ON, RelationType.USES, RelationType.READS_FROM]))
-        edges.append(EdgeRecord(f"s{j}", names[hi], names[lo], rel,
-                                draw(st.sampled_from([200_000, 400_000, 600_000]))))
+        rel = draw(
+            st.sampled_from([RelationType.DEPENDS_ON, RelationType.USES, RelationType.READS_FROM])
+        )
+        edges.append(
+            EdgeRecord(
+                f"s{j}",
+                names[hi],
+                names[lo],
+                rel,
+                draw(st.sampled_from([200_000, 400_000, 600_000])),
+            )
+        )
     return BaseGraph(ents, edges, version=1), draw(st.integers(1, n - 1))
 
 

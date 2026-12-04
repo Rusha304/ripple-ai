@@ -17,6 +17,7 @@ from typing import Any
 from ripple.domain.canonical import canonical_hash
 from ripple.domain.model import Criticality, to_micro
 from ripple.domain.rules import RuleSet, config_to_canonical, parse_rules
+from ripple.risk.config import RiskConfig, parse_risk_config
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -105,3 +106,51 @@ def default_rules() -> RuleSet:
 @lru_cache(maxsize=1)
 def default_engine_config() -> EngineConfig:
     return load_engine_config()
+
+
+@dataclass(frozen=True, slots=True)
+class AnalysisConfig:
+    """Everything that determines a deterministic result, plus its combined hash."""
+
+    rules: RuleSet
+    engine: EngineConfig
+    risk: RiskConfig
+    content_hash: str
+
+    def snapshot(self) -> dict[str, Any]:
+        """Content-addressed description stored with each assessment."""
+        return {
+            "rules": {"version": self.rules.version, "hash": self.rules.content_hash},
+            "engine": {"hash": self.engine.content_hash},
+            "risk": {"version": self.risk.version, "hash": self.risk.content_hash},
+            "combined": self.content_hash,
+        }
+
+
+def build_analysis_config(rules: RuleSet, engine: EngineConfig, risk: RiskConfig) -> AnalysisConfig:
+    return AnalysisConfig(
+        rules=rules,
+        engine=engine,
+        risk=risk,
+        content_hash=canonical_hash(
+            {"rules": rules.content_hash, "engine": engine.content_hash, "risk": risk.content_hash}
+        ),
+    )
+
+
+def load_risk_config(path: Path | None = None) -> RiskConfig:
+    return parse_risk_config(_read_json(path or config_dir() / "risk.json"))
+
+
+@lru_cache(maxsize=1)
+def default_analysis_config() -> AnalysisConfig:
+    return build_analysis_config(default_rules(), default_engine_config(), load_risk_config())
+
+
+def load_config_documents() -> dict[str, dict[str, Any]]:
+    """Raw configuration documents, for snapshotting alongside results."""
+    return {
+        "propagation_rules": load_raw("propagation_rules.json"),
+        "engine": load_raw("engine.json"),
+        "risk": load_raw("risk.json"),
+    }

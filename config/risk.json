@@ -1,0 +1,46 @@
+{
+  "_doc": "Heuristic risk index. Weights are relative and renormalised over the factors that can be computed. Factors without inputs are reported as unknown and widen the low/high interval; they are never counted as zero. The index is not a probability and is not calibrated against historical outcomes.",
+  "version": "2026.12.1",
+  "weights": {
+    "criticality": 0.20,
+    "dependency_strength": 0.10,
+    "downstream_impact": 0.20,
+    "financial_exposure": 0.10,
+    "compliance_sensitivity": 0.15,
+    "redundancy_gap": 0.10,
+    "data_availability": 0.05,
+    "customer_impact": 0.10
+  },
+  "bands": [
+    {"name": "low", "upto": 0.25},
+    {"name": "moderate", "upto": 0.50},
+    {"name": "high", "upto": 0.75},
+    {"name": "critical", "upto": 1.0}
+  ],
+  "at_risk_weight": 0.5,
+  "downstream_reference": 12.0,
+  "financial_reference_usd_per_day": 250000,
+  "governance_sensitivity": {
+    "compliance_requirement": 1.0,
+    "policy": 0.6,
+    "contract": 0.7
+  },
+  "data_classification_sensitivity": {
+    "phi": 1.0,
+    "pci": 1.0,
+    "pii": 0.9,
+    "financial": 0.8,
+    "confidential": 0.6,
+    "internal": 0.3,
+    "public": 0.0
+  },
+  "redundancy_gap": {
+    "none": 1.0,
+    "partial": 0.5,
+    "full": 0.0
+  },
+  "confidence_bands": {
+    "high": 0.8,
+    "medium": 0.5
+  }
+}

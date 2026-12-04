@@ -75,7 +75,5 @@ def run(
 
 def scores(result: ImpactResult, tier: str | None = None) -> dict[str, float]:
     return {
-        i.id: i.score / 1_000_000
-        for i in result.impacted
-        if tier is None or i.tier.value == tier
+        i.id: i.score / 1_000_000 for i in result.impacted if tier is None or i.tier.value == tier
     }

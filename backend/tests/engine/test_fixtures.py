@@ -4,11 +4,11 @@ from the rule table before the engine was run against it."""
 from __future__ import annotations
 
 import pytest
-
 from ripple.config import default_engine_config, default_rules
 from ripple.domain.model import ChangeKind as K
 from ripple.domain.model import Channel, Tier
 from ripple.graph.impact import AnalysisError
+
 from tests.helpers import E, R, graph, run, scores
 
 CFG = default_engine_config()
@@ -18,7 +18,7 @@ def test_depth_bound_is_exact_and_monotone() -> None:
     # Plain Dijkstra with a hop bound settles C on its 3-hop strongest path (0.729)
     # and then cannot reach D within 3 hops, although D is 2 hops away via C->S.
     g = graph(
-        {n: E.SYSTEM for n in "SABCDE"},
+        dict.fromkeys("SABCDE", E.SYSTEM),
         [
             ("A", R.DEPENDS_ON, "S", 0.9),
             ("B", R.DEPENDS_ON, "A", 0.9),
@@ -68,8 +68,10 @@ def test_change_kinds_produce_different_impact_sets() -> None:
 
 
 def test_removing_a_relationship_never_exceeds_removing_its_node() -> None:
-    g = graph({"A": E.SYSTEM, "B": E.SYSTEM, "C": E.APPLICATION},
-              [("A", R.DEPENDS_ON, "B", 0.2), ("C", R.DEPENDS_ON, "A", 1.0)])
+    g = graph(
+        {"A": E.SYSTEM, "B": E.SYSTEM, "C": E.APPLICATION},
+        [("A", R.DEPENDS_ON, "B", 0.2), ("C", R.DEPENDS_ON, "A", 1.0)],
+    )
     rel = run(g, K.REMOVE_RELATIONSHIP, "r000")
     node = run(g, K.REMOVE, "B")
     assert scores(rel) == {"A": 0.2, "C": 0.2}
@@ -80,15 +82,19 @@ def test_removing_a_relationship_never_exceeds_removing_its_node() -> None:
 
 
 def test_losing_a_write_sink_is_not_an_outage() -> None:
-    g = graph({"App": E.APPLICATION, "AuditLog": E.DATABASE, "Checkout": E.PROCESS},
-              [("App", R.WRITES_TO, "AuditLog", 1.0), ("Checkout", R.DEPENDS_ON, "App", 1.0)])
+    g = graph(
+        {"App": E.APPLICATION, "AuditLog": E.DATABASE, "Checkout": E.PROCESS},
+        [("App", R.WRITES_TO, "AuditLog", 1.0), ("Checkout", R.DEPENDS_ON, "App", 1.0)],
+    )
     r = run(g, K.REMOVE, "AuditLog")
     assert scores(r) == {"App": 0.3, "Checkout": 0.3}
 
 
 def test_writer_outage_reaches_readers_of_the_store_as_data_impact() -> None:
-    g = graph({"Api": E.API, "Db": E.DATABASE, "Rep": E.APPLICATION},
-              [("Api", R.WRITES_TO, "Db", 1.0), ("Rep", R.READS_FROM, "Db", 1.0)])
+    g = graph(
+        {"Api": E.API, "Db": E.DATABASE, "Rep": E.APPLICATION},
+        [("Api", R.WRITES_TO, "Db", 1.0), ("Rep", R.READS_FROM, "Db", 1.0)],
+    )
     r = run(g, K.REMOVE, "Api")
     assert scores(r) == {"Db": 0.8, "Rep": 0.64}
     assert r.get("Rep").channel is Channel.DATA  # type: ignore[union-attr]
@@ -97,8 +103,10 @@ def test_writer_outage_reaches_readers_of_the_store_as_data_impact() -> None:
 
 
 def test_changed_entity_is_never_impacted_by_itself() -> None:
-    g = graph({"X": E.SYSTEM, "Y": E.SYSTEM, "D": E.APPLICATION},
-              [("X", R.INTEGRATES_WITH, "Y", 1.0), ("D", R.DEPENDS_ON, "X", 1.0)])
+    g = graph(
+        {"X": E.SYSTEM, "Y": E.SYSTEM, "D": E.APPLICATION},
+        [("X", R.INTEGRATES_WITH, "Y", 1.0), ("D", R.DEPENDS_ON, "X", 1.0)],
+    )
     r = run(g, K.MODIFY_INTERFACE, "X")
     assert "X" not in scores(r)
     assert scores(r, "impacted") == {"Y": 0.8, "D": 0.9}
@@ -110,9 +118,15 @@ def test_changed_entity_is_never_impacted_by_itself() -> None:
 
 
 def test_cycles_terminate_and_are_reported() -> None:
-    g = graph({"A": E.SYSTEM, "B": E.SYSTEM, "C": E.SYSTEM, "Z": E.PROCESS},
-              [("A", R.DEPENDS_ON, "B"), ("B", R.DEPENDS_ON, "C"), ("C", R.DEPENDS_ON, "A"),
-               ("Z", R.DEPENDS_ON, "C")])
+    g = graph(
+        {"A": E.SYSTEM, "B": E.SYSTEM, "C": E.SYSTEM, "Z": E.PROCESS},
+        [
+            ("A", R.DEPENDS_ON, "B"),
+            ("B", R.DEPENDS_ON, "C"),
+            ("C", R.DEPENDS_ON, "A"),
+            ("Z", R.DEPENDS_ON, "C"),
+        ],
+    )
     r = run(g, K.REMOVE, "A")
     assert scores(r) == {"C": 1.0, "B": 1.0, "Z": 1.0}
     assert [c.nodes for c in r.cycles] == [("A", "B", "C")]
@@ -120,8 +134,10 @@ def test_cycles_terminate_and_are_reported() -> None:
 
 
 def test_unknown_strength_counts_fully_and_is_flagged() -> None:
-    g = graph({"A": E.SYSTEM, "B": E.SYSTEM, "C": E.SYSTEM, "D": E.SYSTEM},
-              [("B", R.USES, "A"), ("C", R.USES, "B"), ("D", R.USES, "C")])
+    g = graph(
+        {"A": E.SYSTEM, "B": E.SYSTEM, "C": E.SYSTEM, "D": E.SYSTEM},
+        [("B", R.USES, "A"), ("C", R.USES, "B"), ("D", R.USES, "C")],
+    )
     r = run(g, K.MODIFY_BEHAVIOR, "A")
     # (0.5)^3 = 0.125 >= 0.05 with unknown strength treated as 1.0; at 0.7 it would vanish
     assert scores(r) == {"B": 0.5, "C": 0.25, "D": 0.125}
@@ -130,19 +146,31 @@ def test_unknown_strength_counts_fully_and_is_flagged() -> None:
 
 
 def test_min_impact_is_an_exact_threshold() -> None:
-    g = graph({"A": E.SYSTEM, "B": E.SYSTEM, "C": E.SYSTEM},
-              [("B", R.USES, "A", 0.5), ("C", R.USES, "B", 0.2)])
+    g = graph(
+        {"A": E.SYSTEM, "B": E.SYSTEM, "C": E.SYSTEM},
+        [("B", R.USES, "A", 0.5), ("C", R.USES, "B", 0.2)],
+    )
     r = run(g, K.MODIFY_BEHAVIOR, "A")
     assert scores(r) == {"B": 0.25}  # C would be 0.025 < 0.05
 
 
 def test_compliance_chain_and_owner_scope() -> None:
     g = graph(
-        {"HIPAA": E.COMPLIANCE_REQUIREMENT, "ACP": E.POLICY, "PMI": E.DATABASE,
-         "Portal": E.APPLICATION, "IT": E.DEPARTMENT, "Broker": E.SYSTEM},
-        [("ACP", R.CONSTRAINED_BY, "HIPAA"), ("PMI", R.GOVERNED_BY, "ACP"),
-         ("Portal", R.READS_FROM, "PMI", 1.0), ("IT", R.GOVERNED_BY, "ACP"),
-         ("Broker", R.OWNED_BY, "IT")],
+        {
+            "HIPAA": E.COMPLIANCE_REQUIREMENT,
+            "ACP": E.POLICY,
+            "PMI": E.DATABASE,
+            "Portal": E.APPLICATION,
+            "IT": E.DEPARTMENT,
+            "Broker": E.SYSTEM,
+        },
+        [
+            ("ACP", R.CONSTRAINED_BY, "HIPAA"),
+            ("PMI", R.GOVERNED_BY, "ACP"),
+            ("Portal", R.READS_FROM, "PMI", 1.0),
+            ("IT", R.GOVERNED_BY, "ACP"),
+            ("Broker", R.OWNED_BY, "IT"),
+        ],
     )
     r = run(g, K.POLICY_CHANGE, "HIPAA")
     assert scores(r, "impacted") == {"ACP": 1.0, "PMI": 1.0, "IT": 1.0, "Broker": 0.8}
@@ -154,12 +182,22 @@ def test_compliance_chain_and_owner_scope() -> None:
 
 def test_stakeholders_approvals_and_governance_attribution() -> None:
     g = graph(
-        {"Billing": E.SYSTEM, "Invoicing": E.PROCESS, "Finance": E.DEPARTMENT,
-         "BillingTeam": E.TEAM, "Compliance": E.DEPARTMENT, "SOX": E.COMPLIANCE_REQUIREMENT},
-        [("Invoicing", R.DEPENDS_ON, "Billing", 1.0), ("Billing", R.OWNED_BY, "BillingTeam"),
-         ("BillingTeam", R.OWNED_BY, "Finance"), ("Invoicing", R.OWNED_BY, "Finance"),
-         ("Billing", R.REQUIRES_APPROVAL_FROM, "Compliance"),
-         ("Invoicing", R.CONSTRAINED_BY, "SOX")],
+        {
+            "Billing": E.SYSTEM,
+            "Invoicing": E.PROCESS,
+            "Finance": E.DEPARTMENT,
+            "BillingTeam": E.TEAM,
+            "Compliance": E.DEPARTMENT,
+            "SOX": E.COMPLIANCE_REQUIREMENT,
+        },
+        [
+            ("Invoicing", R.DEPENDS_ON, "Billing", 1.0),
+            ("Billing", R.OWNED_BY, "BillingTeam"),
+            ("BillingTeam", R.OWNED_BY, "Finance"),
+            ("Invoicing", R.OWNED_BY, "Finance"),
+            ("Billing", R.REQUIRES_APPROVAL_FROM, "Compliance"),
+            ("Invoicing", R.CONSTRAINED_BY, "SOX"),
+        ],
     )
     r = run(g, K.REMOVE, "Billing")
     assert [d.id for d in r.departments] == ["Finance"]
@@ -187,9 +225,15 @@ def test_unknown_targets_are_rejected() -> None:
 
 
 def test_visit_limit_returns_true_top_k_and_discloses_bound() -> None:
-    g = graph({n: E.SYSTEM for n in "XABCD"},
-              [("A", R.DEPENDS_ON, "X", 0.9), ("B", R.DEPENDS_ON, "X", 0.8),
-               ("C", R.DEPENDS_ON, "X", 0.7), ("D", R.DEPENDS_ON, "X", 0.6)])
+    g = graph(
+        dict.fromkeys("XABCD", E.SYSTEM),
+        [
+            ("A", R.DEPENDS_ON, "X", 0.9),
+            ("B", R.DEPENDS_ON, "X", 0.8),
+            ("C", R.DEPENDS_ON, "X", 0.7),
+            ("D", R.DEPENDS_ON, "X", 0.6),
+        ],
+    )
     r = run(g, K.REMOVE, "X", cfg=CFG.with_overrides(max_visited=3))
     # the changed entity itself occupies one visit slot
     assert scores(r) == {"A": 0.9, "B": 0.8}
@@ -202,13 +246,22 @@ def test_spof_detection_respects_declared_redundancy() -> None:
     from ripple.graph.structure import spof_analysis
 
     g = graph(
-        {"DB": (E.DATABASE, C.HIGH, Red.NONE), "Cache": (E.SYSTEM, C.LOW, Red.FULL),
-         "Svc": (E.API, C.HIGH, Red.UNKNOWN),
-         "P1": (E.PROCESS, C.CRITICAL, Red.UNKNOWN), "P2": (E.PROCESS, C.HIGH, Red.UNKNOWN),
-         "P3": (E.PROCESS, C.LOW, Red.UNKNOWN)},
-        [("Svc", R.READS_FROM, "DB", 1.0), ("P1", R.DEPENDS_ON, "Svc", 1.0),
-         ("P2", R.DEPENDS_ON, "Svc", 1.0), ("P3", R.DEPENDS_ON, "DB", 1.0),
-         ("P1", R.USES, "Cache", 1.0), ("P2", R.USES, "Cache", 1.0)],
+        {
+            "DB": (E.DATABASE, C.HIGH, Red.NONE),
+            "Cache": (E.SYSTEM, C.LOW, Red.FULL),
+            "Svc": (E.API, C.HIGH, Red.UNKNOWN),
+            "P1": (E.PROCESS, C.CRITICAL, Red.UNKNOWN),
+            "P2": (E.PROCESS, C.HIGH, Red.UNKNOWN),
+            "P3": (E.PROCESS, C.LOW, Red.UNKNOWN),
+        },
+        [
+            ("Svc", R.READS_FROM, "DB", 1.0),
+            ("P1", R.DEPENDS_ON, "Svc", 1.0),
+            ("P2", R.DEPENDS_ON, "Svc", 1.0),
+            ("P3", R.DEPENDS_ON, "DB", 1.0),
+            ("P1", R.USES, "Cache", 1.0),
+            ("P2", R.USES, "Cache", 1.0),
+        ],
     )
     rep = spof_analysis(g, default_rules(), CFG)
     got = {s.id: (s.status, s.processes) for s in rep.entities}
