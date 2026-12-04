@@ -134,7 +134,9 @@ def _factor(
 def assess_risk(
     view: GraphView, impact: ImpactResult, cfg: RiskConfig, material: int
 ) -> RiskAssessment:
-    changed_ids = [c.id for c in impact.changed]
+    # an entity that is only being added affects nothing until something depends on it
+    added = set(impact.added)
+    changed_ids = [c.id for c in impact.changed if c.id not in added]
     impacted = list(impact.impacted)
     imp_tier = [i for i in impacted if i.tier is Tier.IMPACTED]
     weight_of = {

@@ -158,6 +158,7 @@ class ImpactResult:
     graph_version: int
     change: ChangeSpec
     changed: tuple[EntityRef, ...]
+    added: tuple[str, ...]
     impacted: tuple[ImpactedEntity, ...]
     departments: tuple[DepartmentImpact, ...]
     processes: tuple[str, ...]

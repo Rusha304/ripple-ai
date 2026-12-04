@@ -360,7 +360,7 @@ def _seed_ops(post: OverlayGraph, ops: Sequence[Op], rules: RuleSet, cfg: Engine
                     if f.direction in (Direction.FORWARD, Direction.BOTH):
                         pairs.append((e.source, e.target))
                     for origin, receiver in pairs:
-                        if post.is_removed(receiver):
+                        if post.is_removed(receiver) or receiver in skip:
                             continue
                         s = step_score(SCALE, t, f.use_strength, e, rules)
                         seeds.append(Seed(receiver, t.to, s, hops=1, origin=origin, via_edge=eid))
@@ -388,13 +388,20 @@ def _seed_ops(post: OverlayGraph, ops: Sequence[Op], rules: RuleSet, cfg: Engine
                         cur = labels.get(receiver)
                         if cur is None or _better(s, 1, ch, cur):
                             labels[receiver] = hit
-            case Retarget(edge_id=eid, old_endpoint=old, new_endpoint=new, compatibility=compat):
+            case Retarget(new_endpoint=new, compatibility=compat):
                 structural = True
                 moved = post.edge(op.new_edge_id)
                 stayed = moved.other(new)
                 lr = rules.rule(moved.type).contract
                 obligation = SCALE - compat
                 if lr is None or obligation <= 0 or stayed in skip or post.is_removed(stayed):
+                    continue
+                # the obligation applies only when the *provider* end moved: for a backward
+                # contract the provider is the edge target, for a forward one the source
+                moved_target = moved.target == new
+                if (lr.direction is Direction.BACKWARD and not moved_target) or (
+                    lr.direction is Direction.FORWARD and moved_target
+                ):
                     continue
                 s = _label_score(obligation, lr, edge_weight(moved, rules))
                 if s < mi:
@@ -412,7 +419,6 @@ def _seed_ops(post: OverlayGraph, ops: Sequence[Op], rules: RuleSet, cfg: Engine
                 cur = labels.get(stayed)
                 if cur is None or _better(s, 1, Channel.CONTRACT, cur):
                     labels[stayed] = hit
-                del old
             case AddEntity() | AddRelationship() | ModifyRelationship():
                 structural = True
     return _Seeding(seeds, labels, changed, notices, structural)
@@ -820,6 +826,17 @@ def analyze_ops(
         graph_version=base.version,
         change=(change or ChangeSpec(ChangeKind.ADD_RELATIONSHIP, ())).normalised(),
         changed=changed_refs,
+        added=tuple(
+            sorted(
+                o.entity.id
+                for o in ops
+                if isinstance(o, AddEntity)
+                and not any(
+                    isinstance(m, ModifyEntity | RemoveEntity) and m.entity_id == o.entity.id
+                    for m in ops
+                )
+            )
+        ),
         impacted=impacted,
         departments=departments,
         processes=tuple(i.id for i in impacted if i.type in BUSINESS_TYPES),

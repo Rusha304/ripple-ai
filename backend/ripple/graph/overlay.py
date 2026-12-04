@@ -262,6 +262,8 @@ class OverlayGraph:
                 continue
             out.append(self._edge_over.get(e.id, e))
         for e in self._added_edges.values():
+            if e.id in self._removed_edges:
+                continue  # added in an earlier operation, removed in a later one
             if (e.source if outgoing else e.target) == node_id:
                 out.append(e)
         out.sort(key=_out_key if outgoing else _in_key)
