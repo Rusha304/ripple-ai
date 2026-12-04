@@ -82,7 +82,7 @@ from ripple.graph.results import (
     StructuralChange,
     TraversalStats,
 )
-from ripple.graph.structure import department_of, find_cycles, spof_analysis
+from ripple.graph.structure import cycles_through, department_of, find_cycles, spof_analysis
 from ripple.graph.view import GraphView
 
 ENGINE_VERSION = "1.0.0"
@@ -751,9 +751,10 @@ def analyze_ops(
 
     structural: StructuralChange | None = None
     if sd.structural:
-        new_rel = tuple(r for r in post.added_relationship_ids() if before.has_edge(r) is False)
-        before_cycles = {c.nodes for c in find_cycles(before)}
-        new_cycles = tuple(c for c in find_cycles(post) if c.nodes not in before_cycles)
+        new_rel = tuple(r for r in post.added_relationship_ids() if not before.has_edge(r))
+        # any cycle that did not exist before must use a newly added relationship
+        new_cycles = cycles_through(post, new_rel)
+
         new_spofs: tuple[str, ...] = ()
         resolved: tuple[str, ...] = ()
         if structural_spof:

@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import heapq
 from collections import deque
-from collections.abc import Iterable, Iterator, Sequence
+from collections.abc import Callable, Iterable, Iterator, Sequence
 
 import networkx as nx
 
@@ -57,17 +57,91 @@ def dependency_arc(e: EdgeRecord) -> tuple[str, str] | None:
 def dependency_arcs(
     view: GraphView, nodes: Iterable[str] | None = None
 ) -> Iterator[tuple[str, str, str]]:
-    """Yield (dependent, dependency, edge_id) arcs, optionally induced on ``nodes``."""
-    allowed = None if nodes is None else frozenset(nodes)
-    for e in view.edges():
-        if view.is_removed(e.source) or view.is_removed(e.target):
+    """Yield (dependent, dependency, edge_id) arcs, optionally induced on ``nodes``.
+
+    With a node set this reads only those nodes' own adjacency, O(sum of their
+    degrees), instead of scanning every relationship in the graph.
+    """
+    if nodes is None:
+        for e in view.edges():
+            if view.is_removed(e.source) or view.is_removed(e.target):
+                continue
+            arc = dependency_arc(e)
+            if arc is not None:
+                yield arc[0], arc[1], e.id
+        return
+    allowed = frozenset(nodes)
+    for n in sorted(allowed):
+        if not view.has_node(n) or view.is_removed(n):
             continue
+        for e in view.out_edges(n):  # each edge is yielded once, from its source's side
+            if view.is_removed(e.target) or e.target not in allowed:
+                continue
+            arc = dependency_arc(e)
+            if arc is not None:
+                yield arc[0], arc[1], e.id
+
+
+def dependency_successors(view: GraphView, n: str) -> Iterator[str]:
+    """Entities ``n`` depends on (dependency-digraph successors)."""
+    for e in view.out_edges(n):
         arc = dependency_arc(e)
-        if arc is None:
+        if arc is not None and arc[0] == n and not view.is_removed(arc[1]):
+            yield arc[1]
+    for e in view.in_edges(n):
+        arc = dependency_arc(e)
+        if arc is not None and arc[0] == n and not view.is_removed(arc[1]):
+            yield arc[1]
+
+
+def dependency_predecessors(view: GraphView, n: str) -> Iterator[str]:
+    """Entities that depend on ``n``."""
+    for e in view.in_edges(n):
+        arc = dependency_arc(e)
+        if arc is not None and arc[1] == n and not view.is_removed(arc[0]):
+            yield arc[0]
+    for e in view.out_edges(n):
+        arc = dependency_arc(e)
+        if arc is not None and arc[1] == n and not view.is_removed(arc[0]):
+            yield arc[0]
+
+
+def _reach(
+    view: GraphView, starts: Iterable[str], step: Callable[[GraphView, str], Iterator[str]]
+) -> set[str]:
+    seen = set(starts)
+    stack = list(seen)
+    while stack:
+        n = stack.pop()
+        for m in step(view, n):
+            if m not in seen:
+                seen.add(m)
+                stack.append(m)
+    return seen
+
+
+def cycles_through(view: GraphView, edge_ids: Iterable[str]) -> tuple[CycleInfo, ...]:
+    """Dependency cycles that pass through at least one of ``edge_ids``.
+
+    A cycle through arc (u -> v) exists only among nodes reachable from v that
+    can also reach u, so strongly connected components are computed on that
+    region alone: O(size of the region) instead of O(V + E).
+    """
+    arcs = []
+    for eid in edge_ids:
+        if not view.has_edge(eid):
             continue
-        if allowed is not None and (arc[0] not in allowed or arc[1] not in allowed):
-            continue
-        yield arc[0], arc[1], e.id
+        e = view.edge(eid)
+        arc = dependency_arc(e)
+        if arc is not None and not (view.is_removed(arc[0]) or view.is_removed(arc[1])):
+            arcs.append((arc[0], arc[1], eid))
+    if not arcs:
+        return ()
+    forward = _reach(view, [v for _u, v, _e in arcs], dependency_successors)
+    backward = _reach(view, [u for u, _v, _e in arcs], dependency_predecessors)
+    region = forward & backward
+    wanted = {e for _u, _v, e in arcs}
+    return tuple(c for c in find_cycles(view, region) if wanted & set(c.edges))
 
 
 def _digraph(arcs: Iterable[tuple[str, str, str]], nodes: Iterable[str]) -> nx.DiGraph[str]:

@@ -38,6 +38,8 @@ from ripple.planning.plan import build_plan
 from ripple.risk.engine import assess_risk
 from ripple.simulation.strategies import Strategy
 
+FULL_CYCLE_COUNT_LIMIT = 20_000
+
 
 class IsolationError(RuntimeError):
     """A simulation changed its base graph. This must never happen."""
@@ -178,7 +180,10 @@ def simulate(
     before = fingerprint(base)
     idx = TransitionIndex(cfg.rules)
     base_spof = spof or spof_analysis(base, cfg.rules, cfg.engine, idx)
-    base_cycles = {c.nodes for c in find_cycles(base)}
+    # whole-graph cycle counts are only for the before/after table; above this size they are
+    # reported as not computed rather than paid for on every simulation
+    count_cycles = base.node_count() <= FULL_CYCLE_COUNT_LIMIT
+    base_cycles = {c.nodes for c in find_cycles(base)} if count_cycles else set()
     results: list[StrategyResult] = []
     for strat in strategies:
         prior: list[Op] = []
@@ -278,13 +283,13 @@ def simulate(
                 "entities": base.node_count(),
                 "relationships": base.edge_count(),
                 "spofs": len(b_sp),
-                "cycles": len(base_cycles),
+                "cycles": len(base_cycles) if count_cycles else None,
             },
             "after": {
                 "entities": final.node_count(),
                 "relationships": final.edge_count(),
                 "spofs": len(f_sp),
-                "cycles": len(find_cycles(final)),
+                "cycles": len(find_cycles(final)) if count_cycles else None,
             },
         }
         results.append(

@@ -284,3 +284,48 @@ def test_engine_matches_oracle_when_hop_bound_binds(case: tuple[BaseGraph, int])
     r = analyze_change(g, ChangeSpec(ChangeKind.REMOVE, ("n0",)), RULES, cfg)
     got = {i.id: i.score for i in r.impacted}
     assert got == oracle(g, "n0", Channel.AVAIL, RULES, cfg, depth)
+
+
+@settings(max_examples=150, deadline=None)
+@given(g=random_graph(), data=st.data())
+def test_targeted_new_cycle_detection_matches_full_recompute(
+    g: BaseGraph, data: st.DataObject
+) -> None:
+    from ripple.graph.structure import cycles_through, find_cycles
+
+    names = list(g.node_ids())
+    new_edges = [
+        EdgeRecord(
+            f"zz{i}",
+            data.draw(st.sampled_from(names)),
+            data.draw(st.sampled_from(names)),
+            data.draw(st.sampled_from(OPERATIONAL_RELS)),
+            700_000,
+        )
+        for i in range(data.draw(st.integers(1, 3)))
+    ]
+    post = OverlayGraph(g, [AddRelationship(e) for e in new_edges])
+    targeted = {c.nodes for c in cycles_through(post, [e.id for e in new_edges])}
+    before = {c.nodes for c in find_cycles(g)}
+    full_new = {
+        c.nodes
+        for c in find_cycles(post)
+        if c.nodes not in before or set(c.edges) & {e.id for e in new_edges}
+    }
+    full_through_new = {
+        c.nodes for c in find_cycles(post) if set(c.edges) & {e.id for e in new_edges}
+    }
+    assert targeted == full_through_new
+    assert {c for c in full_new if c not in before} <= targeted
+
+
+@settings(max_examples=100, deadline=None)
+@given(g=random_graph(), data=st.data())
+def test_node_local_arcs_equal_filtered_global_arcs(g: BaseGraph, data: st.DataObject) -> None:
+    from ripple.graph.structure import dependency_arcs
+
+    names = list(g.node_ids())
+    subset = data.draw(st.sets(st.sampled_from(names)))
+    local = sorted(dependency_arcs(g, subset))
+    glob = sorted((u, v, e) for u, v, e in dependency_arcs(g) if u in subset and v in subset)
+    assert local == glob
