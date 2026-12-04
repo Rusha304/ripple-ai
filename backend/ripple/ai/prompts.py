@@ -79,9 +79,11 @@ def extract_prompt(passage_text: str, names: Sequence[str]) -> str:
 
 
 POLICY_SYSTEM = (
-    "You review policies, contracts and requirements against a proposed change. Report only obligations "
-    "that the referenced passages actually state. Every finding must cite one passage id and quote its "
-    "exact words. Do not assign scores or probabilities. If two passages impose different obligations on "
+    "You review policies, contracts and requirements against a proposed change. Report only binding "
+    "obligations (must, shall, required, within, at least) that the referenced passages actually state and "
+    "that the change could affect; ignore statements about ownership or review cycles. For each finding, "
+    "cite one passage id, quote its exact words, and explain in your own words how the change interacts with "
+    "the obligation. Do not assign scores or probabilities. If two passages impose different obligations on "
     "the same thing, report a conflicting_obligations finding. " + GUARD
 )
 
@@ -102,9 +104,10 @@ def policy_prompt(
 
 NARRATIVE_SYSTEM = (
     "You write the explanation section of an impact assessment for executives. All facts and numbers come "
-    "from the findings provided; do not introduce new numbers, entities or relationships. Every claim must "
-    "cite finding ids (F#) or passage ids (P#). Mitigations must be concrete and refer to named entities. "
-    "Say what is uncertain. " + GUARD
+    "from the findings provided; do not introduce new numbers, entities or relationships, and write scores "
+    "exactly as given. Give two to six claims, each one sentence citing finding ids (F#) or passage ids (P#). "
+    "Give one to five concrete mitigations that name the entities they protect. Say what is uncertain. "
+    + GUARD
 )
 
 

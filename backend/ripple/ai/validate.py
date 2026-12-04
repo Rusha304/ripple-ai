@@ -122,7 +122,11 @@ def allowed_numbers(values: Iterable[object]) -> set[str]:
         elif isinstance(v, float):
             out.update({f"{v:.2f}", f"{v:.1f}", f"{v:.3f}", str(round(v)), f"{v * 100:.0f}"})
         elif isinstance(v, str):
-            out.update(numbers_in(v))
+            for n in numbers_in(v):
+                out.add(n)
+                # a fraction given as 0.40 may be written as 40 (per cent)
+                if n.startswith("0.") and len(n) > 2:
+                    out.add(str(round(float(n) * 100)))
     # trailing-zero variants: "0.50" and "0.5"
     out |= {x.rstrip("0").rstrip(".") for x in out if "." in x}
     return out
@@ -195,6 +199,15 @@ def check_quoted_finding(
         return Check("unsupported", (f"cites unknown passage {reference}",))
     if not quote_in(quote, passages[reference]):
         return Check("unsupported", ("the quote does not appear in the cited passage",))
+    if norm_text(statement) == norm_text(quote) or norm_text(statement) in norm_text(
+        passages[reference]
+    ):
+        return Check(
+            "inferred",
+            (
+                "quote verified, but the finding only restates the source and does not assess the change",
+            ),
+        )
     rel = relevance(statement, passages[reference])
     if rel >= relevance_threshold:
         return Check(

@@ -73,7 +73,9 @@ class PolicyFinding(BaseModel):
         default_factory=list, max_length=8, description="Entity names affected."
     )
     concern: str = Field(
-        description="One or two sentences: what obligation the change may break and why."
+        description="One or two sentences in your own words: how the proposed change interacts with "
+        "this obligation (would breach it, needs approval under it, conflicts with another obligation). "
+        "Do not just repeat the quote."
     )
     quote: str = Field(
         description="Exact words from the referenced passage stating the obligation."
@@ -107,6 +109,6 @@ class Mitigation(BaseModel):
 
 class Narrative(BaseModel):
     summary: str = Field(description="Three to five sentences for an executive reader.")
-    claims: list[Claim] = Field(default_factory=list, max_length=8)
-    mitigations: list[Mitigation] = Field(default_factory=list, max_length=6)
+    claims: list[Claim] = Field(min_length=2, max_length=8)
+    mitigations: list[Mitigation] = Field(min_length=1, max_length=6)
     open_questions: list[str] = Field(default_factory=list, max_length=5)

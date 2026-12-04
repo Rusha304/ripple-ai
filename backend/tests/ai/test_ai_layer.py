@@ -221,3 +221,13 @@ def test_quoted_policy_findings() -> None:
     )
     assert check_quoted_finding("retained for ten years", "P1", p, "x").label == "unsupported"
     assert check_quoted_finding("retained for seven years", "P7", p, "x").label == "unsupported"
+
+
+def test_findings_that_only_restate_the_source_are_not_supported() -> None:
+    p = {"P1": "Financial records must be retained for seven years."}
+    q = "Financial records must be retained for seven years"
+    assert check_quoted_finding(q, "P1", p, q).label == "inferred"
+
+
+def test_percentages_of_supplied_fractions_are_accepted() -> None:
+    assert "40" in allowed_numbers(["Billing Database is impacted at 0.40 via X"])
