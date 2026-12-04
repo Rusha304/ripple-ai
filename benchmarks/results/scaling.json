@@ -1,0 +1,128 @@
+{
+  "generated_at": "2026-12-04T08:27:22+00:00",
+  "environment": {
+    "machine": "arm64",
+    "cpu": "Apple M5",
+    "cores": "10",
+    "memory_gb": 16,
+    "os": "Darwin 25.6.0",
+    "python": "3.13.14",
+    "networkx": "3.7",
+    "sqlalchemy": "2.1.9",
+    "sqlite": "3.50.4"
+  },
+  "title": "Graph analysis across graph sizes",
+  "description": "SYNTHETIC generated graphs (synthetic/generator.py, seed 7). Impact analysis of removing 40 random operational entities and the 5 most depended-on hubs, with the default bounds (depth 6, threshold 0.05, 5,000-entity budget). Memory is the tracemalloc peak while building the graph.",
+  "tables": [
+    {
+      "title": "Impact analysis",
+      "columns": [
+        "entities",
+        "relationships",
+        "build_ms",
+        "graph_memory_mb",
+        "remove_median_ms",
+        "remove_p95_ms",
+        "mean_impacted",
+        "hub_median_ms",
+        "hub_max_impacted",
+        "hubs_hit_entity_budget",
+        "all_cycles_ms",
+        "cycles"
+      ],
+      "rows": [
+        [
+          1000,
+          3624,
+          1.3,
+          0.5,
+          12.973,
+          24.895,
+          388.9,
+          25.463,
+          845,
+          0,
+          2.4,
+          1
+        ],
+        [
+          10000,
+          36519,
+          15.5,
+          5.0,
+          25.589,
+          169.873,
+          1591.8,
+          160.828,
+          4999,
+          5,
+          29.4,
+          1
+        ],
+        [
+          50000,
+          180715,
+          117.8,
+          32.1,
+          28.602,
+          197.363,
+          1632.5,
+          138.652,
+          4999,
+          5,
+          307.9,
+          1
+        ],
+        [
+          100000,
+          361157,
+          347.5,
+          64.1,
+          14.045,
+          145.299,
+          1246.0,
+          138.273,
+          4999,
+          5,
+          665.8,
+          1
+        ]
+      ],
+      "chart": {
+        "x": "entities",
+        "y": [
+          "remove_median_ms",
+          "hub_median_ms"
+        ]
+      }
+    },
+    {
+      "title": "Single-point-of-failure analysis (whole graph)",
+      "description": "One bounded reverse search per critical process; memoised per graph version in the app.",
+      "columns": [
+        "entities",
+        "critical_processes",
+        "ms",
+        "spofs_found"
+      ],
+      "rows": [
+        [
+          1000,
+          60,
+          1.9,
+          98
+        ],
+        [
+          10000,
+          670,
+          29.0,
+          1042
+        ]
+      ]
+    }
+  ],
+  "notes": [
+    "Hub removals in large graphs can reach the 5,000-entity budget; the result then reports the true top 5,000 and an upper bound on every omitted score.",
+    "Pure Python; NetworkX is used only for strongly connected components."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "generated_at": "2026-12-04T08:28:20+00:00",
+  "environment": {
+    "machine": "arm64",
+    "cpu": "Apple M5",
+    "cores": "10",
+    "memory_gb": 16,
+    "os": "Darwin 25.6.0",
+    "python": "3.13.14",
+    "networkx": "3.7",
+    "sqlalchemy": "2.1.9",
+    "sqlite": "3.50.4"
+  },
+  "title": "Stored-result reuse and API latency",
+  "description": "SYNTHETIC demo graph (\u2248107 entities, \u2248264 relationships), AI off. 'Fresh' runs impact, risk, plan and policy checks and stores the result; 'stored' is the same request on the same graph version and configuration, answered from the stored assessment. HTTP figures are in-process (FastAPI TestClient), so they exclude network time.",
+  "tables": [
+    {
+      "title": "Service level",
+      "columns": [
+        "request",
+        "samples",
+        "median_ms",
+        "p95_ms"
+      ],
+      "rows": [
+        [
+          "fresh assessment",
+          25,
+          3.444,
+          7.845
+        ],
+        [
+          "stored result reused",
+          25,
+          0.453,
+          0.667
+        ]
+      ],
+      "chart": {
+        "x": "request",
+        "y": [
+          "median_ms",
+          "p95_ms"
+        ]
+      }
+    },
+    {
+      "title": "HTTP level",
+      "columns": [
+        "endpoint",
+        "samples",
+        "median_ms",
+        "p95_ms"
+      ],
+      "rows": [
+        [
+          "POST /api/assessments (first)",
+          1,
+          10.5,
+          null
+        ],
+        [
+          "POST /api/assessments (repeat, stored)",
+          50,
+          1.825,
+          2.067
+        ],
+        [
+          "GET /api/assessments/{id}",
+          50,
+          1.547,
+          1.728
+        ],
+        [
+          "GET /api/graph",
+          30,
+          1.361,
+          1.519
+        ],
+        [
+          "GET /api/dashboard",
+          30,
+          1.711,
+          1.929
+        ]
+      ]
+    }
+  ]
+}

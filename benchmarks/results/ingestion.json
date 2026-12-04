@@ -1,0 +1,74 @@
+{
+  "generated_at": "2026-12-04T08:28:18+00:00",
+  "environment": {
+    "machine": "arm64",
+    "cpu": "Apple M5",
+    "cores": "10",
+    "memory_gb": 16,
+    "os": "Darwin 25.6.0",
+    "python": "3.13.14",
+    "networkx": "3.7",
+    "sqlalchemy": "2.1.9",
+    "sqlite": "3.50.4"
+  },
+  "title": "Full versus incremental ingestion",
+  "description": "SYNTHETIC demo corpus of 41 documents (CSV, JSON, PDF, DOCX, TXT, MD), rule-based extraction only. 'Full' rebuilds the graph from every document in a fresh database; 'incremental' re-ingests one edited document; 'identical' re-uploads unchanged files.",
+  "tables": [
+    {
+      "title": "Ingestion time",
+      "columns": [
+        "mode",
+        "samples",
+        "median_ms",
+        "p95_ms",
+        "documents_processed"
+      ],
+      "rows": [
+        [
+          "full corpus",
+          3,
+          422.787,
+          678.734,
+          41
+        ],
+        [
+          "one edited document",
+          10,
+          6.463,
+          7.663,
+          1
+        ],
+        [
+          "identical re-upload (per file)",
+          41,
+          0.177,
+          0.228,
+          0
+        ]
+      ],
+      "chart": {
+        "x": "mode",
+        "y": [
+          "median_ms"
+        ]
+      }
+    },
+    {
+      "title": "Reprocessing",
+      "columns": [
+        "check",
+        "value"
+      ],
+      "rows": [
+        [
+          "jobs created by 10 edits of one document",
+          10
+        ],
+        [
+          "jobs created by re-uploading all 41 unchanged documents",
+          0
+        ]
+      ]
+    }
+  ]
+}

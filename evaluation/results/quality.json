@@ -1,0 +1,78 @@
+{
+  "generated_at": "2026-12-04T08:30:57+00:00",
+  "environment": {
+    "python": "3.13.14",
+    "machine": "arm64",
+    "os": "Darwin"
+  },
+  "title": "Engineering targets",
+  "description": "Measured against the targets in the brief. Targets are goals; 'missed' is reported as such.",
+  "tables": [
+    {
+      "title": "Checks",
+      "description": "",
+      "columns": [
+        "check",
+        "measured",
+        "target",
+        "status"
+      ],
+      "rows": [
+        [
+          "Deterministic graph fixtures and oracle properties",
+          "38/38 tests pass",
+          "100% correctness",
+          "met"
+        ],
+        [
+          "Deterministic reproducibility",
+          "1 distinct result hash across 3 processes",
+          "identical",
+          "met"
+        ],
+        [
+          "Citation validity for confirmed relationships",
+          "300/300 evidence rows resolve to an existing passage containing the quote",
+          "100%",
+          "met"
+        ],
+        [
+          "Citation validity for all live evidence",
+          "317/317",
+          "100%",
+          "met"
+        ],
+        [
+          "Simulation isolation",
+          "0 base-graph mutations across 20 strategy runs",
+          "0",
+          "met"
+        ],
+        [
+          "Unnecessary reprocessing of identical documents",
+          "0 jobs for 41 re-uploads",
+          "0",
+          "met"
+        ],
+        [
+          "Failure recovery",
+          "interrupted ingestion recovered: True; deterministic analysis with no model: True",
+          "recover",
+          "met"
+        ],
+        [
+          "Risk calculation correctness",
+          "matches the hand calculation",
+          "exact",
+          "met"
+        ],
+        [
+          "Test coverage, deterministic packages (graph, risk, planning, domain, simulation)",
+          "93.6% of 1877 statements (whole backend 82.7%)",
+          "\u2265 90%",
+          "met"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "generated_at": "2026-12-04T08:27:51+00:00",
+  "environment": {
+    "machine": "arm64",
+    "cpu": "Apple M5",
+    "cores": "10",
+    "memory_gb": 16,
+    "os": "Darwin 25.6.0",
+    "python": "3.13.14",
+    "networkx": "3.7",
+    "sqlalchemy": "2.1.9",
+    "sqlite": "3.50.4"
+  },
+  "title": "Delta overlay versus full graph copy",
+  "description": "Replacing the most depended-on system (immediate cut-over: add replacement, retarget every consumer, switch off the old system). 'Delta' analyses a copy-on-write overlay of the shared base; 'full copy' duplicates the whole base graph for the scenario and runs the same analysis on the duplicate. Medians of 5 and 3 runs.",
+  "tables": [
+    {
+      "title": "Simulation cost",
+      "columns": [
+        "entities",
+        "relationships",
+        "operations",
+        "overlay_build_ms",
+        "delta_ms",
+        "full_copy_ms",
+        "delta_peak_mb",
+        "full_copy_peak_mb",
+        "speedup_x"
+      ],
+      "rows": [
+        [
+          10000,
+          36519,
+          85,
+          0.133,
+          133.043,
+          152.486,
+          13.5,
+          16.6,
+          1.1
+        ],
+        [
+          50000,
+          180715,
+          135,
+          0.205,
+          301.433,
+          507.043,
+          40.0,
+          60.9,
+          1.7
+        ],
+        [
+          100000,
+          361157,
+          163,
+          0.259,
+          587.185,
+          1079.56,
+          75.2,
+          116.6,
+          1.8
+        ]
+      ],
+      "chart": {
+        "x": "entities",
+        "y": [
+          "delta_ms",
+          "full_copy_ms"
+        ],
+        "log": true
+      }
+    }
+  ],
+  "notes": [
+    "Both approaches give identical impact results (property-tested in backend/tests/engine/test_properties.py)."
+  ]
+}

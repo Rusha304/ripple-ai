@@ -1,0 +1,84 @@
+{
+  "generated_at": "2026-12-04T08:30:19+00:00",
+  "environment": {
+    "python": "3.13.14",
+    "machine": "arm64",
+    "os": "Darwin"
+  },
+  "title": "Dependency discovery",
+  "description": "The graph built by ingesting every document, compared with the relationships the documents describe. Includes structured sources (system-of-record files) and prose.",
+  "tables": [
+    {
+      "title": "Graph versus documents",
+      "description": "",
+      "columns": [
+        "dataset",
+        "scope",
+        "expected",
+        "tp",
+        "fp",
+        "fn",
+        "precision",
+        "recall",
+        "f1"
+      ],
+      "rows": [
+        [
+          "demo enterprise (development)",
+          "all relationships",
+          265,
+          263,
+          1,
+          2,
+          0.996,
+          0.992,
+          0.994
+        ],
+        [
+          "demo enterprise (development)",
+          "operational dependencies only",
+          126,
+          124,
+          1,
+          2,
+          0.992,
+          0.984,
+          0.988
+        ],
+        [
+          "demo enterprise (development)",
+          "refuted relationships flagged conflicting",
+          1,
+          1,
+          null,
+          0,
+          null,
+          null,
+          null
+        ],
+        [
+          "held-out organisation",
+          "exact type",
+          30,
+          23,
+          2,
+          7,
+          0.92,
+          0.767,
+          0.836
+        ],
+        [
+          "held-out organisation",
+          "type family",
+          30,
+          23,
+          2,
+          7,
+          0.92,
+          0.767,
+          0.836
+        ]
+      ]
+    }
+  ]
+}

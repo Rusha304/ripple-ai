@@ -1,0 +1,106 @@
+{
+  "generated_at": "2026-12-04T08:30:52+00:00",
+  "environment": {
+    "machine": "arm64",
+    "cpu": "Apple M5",
+    "cores": "10",
+    "memory_gb": 16,
+    "os": "Darwin 25.6.0",
+    "python": "3.13.14",
+    "networkx": "3.7",
+    "sqlalchemy": "2.1.9",
+    "sqlite": "3.50.4"
+  },
+  "title": "Graph-only versus hybrid execution (qwen2.5:7b)",
+  "description": "Same change, assessed with AI off and with AI forced on. Hybrid wall time includes policy review and narrative generation on a warm local model, one inference at a time. The deterministic result is identical in both modes; AI adds explanation, not numbers.",
+  "tables": [
+    {
+      "title": "Execution modes",
+      "columns": [
+        "change",
+        "graph_only_ms",
+        "hybrid_ms",
+        "model_calls",
+        "prompt_tokens",
+        "completion_tokens",
+        "ai_status"
+      ],
+      "rows": [
+        [
+          "POLICY_CHANGE",
+          9.1,
+          32428,
+          2,
+          1386,
+          760,
+          "ok"
+        ],
+        [
+          "MODIFY_INTERFACE",
+          13.3,
+          34724,
+          2,
+          1311,
+          774,
+          "ok"
+        ],
+        [
+          "REMOVE",
+          11.5,
+          50011,
+          2,
+          1627,
+          1091,
+          "ok"
+        ]
+      ],
+      "chart": {
+        "x": "change",
+        "y": [
+          "graph_only_ms",
+          "hybrid_ms"
+        ],
+        "log": true
+      }
+    },
+    {
+      "title": "Relevant versus full context (one policy review)",
+      "description": "Retrieved passages for the governing items in scope versus every prose passage in the corpus.",
+      "columns": [
+        "context",
+        "passages",
+        "prompt_tokens",
+        "completion_tokens",
+        "latency_ms",
+        "findings"
+      ],
+      "rows": [
+        [
+          "relevant (retrieved)",
+          8,
+          466,
+          291,
+          14926,
+          2
+        ],
+        [
+          "full corpus",
+          99,
+          2406,
+          131,
+          11445,
+          1
+        ]
+      ],
+      "chart": {
+        "x": "context",
+        "y": [
+          "prompt_tokens"
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "Model qwen2.5:7b via Ollama on this machine; CPU and GPU shared with other processes."
+  ]
+}

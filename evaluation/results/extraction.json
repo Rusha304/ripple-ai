@@ -1,0 +1,226 @@
+{
+  "generated_at": "2026-12-04T08:31:43+00:00",
+  "environment": {
+    "python": "3.13.14",
+    "machine": "arm64",
+    "os": "Darwin"
+  },
+  "title": "Relationship extraction from prose",
+  "description": "Precision, recall and F1 of relationships extracted from prose documents. 'Exact' requires the same relationship type; 'family' accepts DEPENDS_ON / USES / READS_FROM as one family and GOVERNED_BY / CONSTRAINED_BY as another. The held-out set was written and hash-frozen before the extractor existed and was never used to tune it.",
+  "tables": [
+    {
+      "title": "Extraction quality",
+      "description": "",
+      "columns": [
+        "dataset",
+        "extractor",
+        "match",
+        "tp",
+        "fp",
+        "fn",
+        "precision",
+        "recall",
+        "f1"
+      ],
+      "rows": [
+        [
+          "development (demo prose)",
+          "rules only",
+          "exact",
+          68,
+          1,
+          5,
+          0.986,
+          0.932,
+          0.958
+        ],
+        [
+          "development (demo prose)",
+          "rules only",
+          "family",
+          68,
+          1,
+          5,
+          0.986,
+          0.932,
+          0.958
+        ],
+        [
+          "held-out (never tuned on)",
+          "rules only",
+          "exact",
+          23,
+          2,
+          7,
+          0.92,
+          0.767,
+          0.836
+        ],
+        [
+          "held-out (never tuned on)",
+          "rules only",
+          "family",
+          23,
+          2,
+          7,
+          0.92,
+          0.767,
+          0.836
+        ],
+        [
+          "held-out (never tuned on)",
+          "rules only",
+          "negated or uncertain statements turned into links",
+          0,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "development (demo prose)",
+          "rules + qwen2.5:7b",
+          "exact",
+          69,
+          1,
+          4,
+          0.986,
+          0.945,
+          0.965
+        ],
+        [
+          "development (demo prose)",
+          "rules + qwen2.5:7b",
+          "family",
+          69,
+          1,
+          4,
+          0.986,
+          0.945,
+          0.965
+        ],
+        [
+          "held-out (never tuned on)",
+          "rules + qwen2.5:7b",
+          "exact",
+          23,
+          2,
+          7,
+          0.92,
+          0.767,
+          0.836
+        ],
+        [
+          "held-out (never tuned on)",
+          "rules + qwen2.5:7b",
+          "family",
+          23,
+          2,
+          7,
+          0.92,
+          0.767,
+          0.836
+        ],
+        [
+          "held-out (never tuned on)",
+          "rules + qwen2.5:7b",
+          "negated or uncertain statements turned into links",
+          0,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "development (demo prose)",
+          "rules + qwen3:4b",
+          "exact",
+          69,
+          3,
+          4,
+          0.958,
+          0.945,
+          0.952
+        ],
+        [
+          "development (demo prose)",
+          "rules + qwen3:4b",
+          "family",
+          69,
+          3,
+          4,
+          0.958,
+          0.945,
+          0.952
+        ],
+        [
+          "held-out (never tuned on)",
+          "rules + qwen3:4b",
+          "exact",
+          23,
+          4,
+          7,
+          0.852,
+          0.767,
+          0.807
+        ],
+        [
+          "held-out (never tuned on)",
+          "rules + qwen3:4b",
+          "family",
+          25,
+          2,
+          5,
+          0.926,
+          0.833,
+          0.877
+        ],
+        [
+          "held-out (never tuned on)",
+          "rules + qwen3:4b",
+          "negated or uncertain statements turned into links",
+          0,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "title": "Ingestion wall time (s)",
+      "description": "",
+      "columns": [
+        "extractor",
+        "development corpus",
+        "held-out corpus"
+      ],
+      "rows": [
+        [
+          "rules only",
+          0.7,
+          0.0
+        ],
+        [
+          "rules + qwen2.5:7b",
+          6.3,
+          2.0
+        ],
+        [
+          "rules + qwen3:4b",
+          9.7,
+          10.8
+        ]
+      ]
+    }
+  ],
+  "notes": [
+    "Held-out misses (rules only): revenue-cycle-runbook.txt: Claims Submission OWNED_BY Billing Operations; revenue-cycle-runbook.txt: Month-End Revenue Close USES Clinical Data Warehouse; revenue-cycle-runbook.txt: Nightly Claims Export INTEGRATES_WITH MedRoute Clearinghouse; revenue-cycle-runbook.txt: Patient Refund Disbursement REQUIRES_APPROVAL_FROM Billing Operations; policy-and-contract-notes.txt: Nightly Claims Export CONSTRAINED_BY Clearinghouse Services Agreement; ops-meeting-minutes.txt: Patient Intake USES Patient Records System; ops-meeting-minutes.txt: Patient Intake USES Scheduling Portal",
+    "Held-out misses (rules + qwen2.5:7b): revenue-cycle-runbook.txt: Claims Submission OWNED_BY Billing Operations; revenue-cycle-runbook.txt: Month-End Revenue Close USES Clinical Data Warehouse; revenue-cycle-runbook.txt: Nightly Claims Export INTEGRATES_WITH MedRoute Clearinghouse; revenue-cycle-runbook.txt: Patient Refund Disbursement REQUIRES_APPROVAL_FROM Billing Operations; policy-and-contract-notes.txt: Nightly Claims Export CONSTRAINED_BY Clearinghouse Services Agreement; ops-meeting-minutes.txt: Patient Intake USES Patient Records System; ops-meeting-minutes.txt: Patient Intake USES Scheduling Portal",
+    "Held-out misses (rules + qwen3:4b): revenue-cycle-runbook.txt: Claims Submission OWNED_BY Billing Operations; revenue-cycle-runbook.txt: Month-End Revenue Close USES Clinical Data Warehouse; revenue-cycle-runbook.txt: Nightly Claims Export INTEGRATES_WITH MedRoute Clearinghouse; revenue-cycle-runbook.txt: Patient Refund Disbursement REQUIRES_APPROVAL_FROM Billing Operations; policy-and-contract-notes.txt: Nightly Claims Export CONSTRAINED_BY Clearinghouse Services Agreement; ops-meeting-minutes.txt: Patient Intake USES Patient Records System; ops-meeting-minutes.txt: Patient Intake USES Scheduling Portal",
+    "The same person wrote the demo corpus, the held-out documents and the annotations; a held-out set written by others would be a stronger test."
+  ]
+}

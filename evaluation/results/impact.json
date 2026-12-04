@@ -1,0 +1,191 @@
+{
+  "generated_at": "2026-12-04T08:30:18+00:00",
+  "environment": {
+    "python": "3.13.14",
+    "machine": "arm64",
+    "os": "Darwin"
+  },
+  "title": "Impact analysis against human judgement (held-out)",
+  "description": "Six change scenarios on the held-out organisation, labelled by reasoning about the business before the engine existed. 'all' scores everything the engine reports; 'material' only findings at or above 0.50. Items labelled 'marginal' count as neither hit nor miss.",
+  "tables": [
+    {
+      "title": "Per scenario",
+      "description": "",
+      "columns": [
+        "scenario",
+        "title",
+        "reading",
+        "tp",
+        "fp",
+        "fn",
+        "precision",
+        "recall",
+        "f1"
+      ],
+      "rows": [
+        [
+          "HO-1",
+          "Decommission the Message Broker",
+          "all",
+          11,
+          1,
+          0,
+          0.917,
+          1.0,
+          0.957
+        ],
+        [
+          "HO-1",
+          "Decommission the Message Broker",
+          "material",
+          9,
+          0,
+          2,
+          1.0,
+          0.818,
+          0.9
+        ],
+        [
+          "HO-2",
+          "Change the Claims Engine interface",
+          "all",
+          5,
+          1,
+          0,
+          0.833,
+          1.0,
+          0.909
+        ],
+        [
+          "HO-2",
+          "Change the Claims Engine interface",
+          "material",
+          4,
+          0,
+          1,
+          1.0,
+          0.8,
+          0.889
+        ],
+        [
+          "HO-3",
+          "Revise the Health Records Retention Policy",
+          "all",
+          5,
+          2,
+          0,
+          0.714,
+          1.0,
+          0.833
+        ],
+        [
+          "HO-3",
+          "Revise the Health Records Retention Policy",
+          "material",
+          2,
+          0,
+          3,
+          1.0,
+          0.4,
+          0.571
+        ],
+        [
+          "HO-4",
+          "Terminate MedRoute Clearinghouse",
+          "all",
+          7,
+          0,
+          0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          "HO-4",
+          "Terminate MedRoute Clearinghouse",
+          "material",
+          7,
+          0,
+          0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          "HO-5",
+          "Dissolve IT Services",
+          "all",
+          2,
+          0,
+          0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          "HO-5",
+          "Dissolve IT Services",
+          "material",
+          2,
+          0,
+          0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          "HO-6",
+          "Remove the Patient Master Index",
+          "all",
+          2,
+          8,
+          0,
+          0.2,
+          1.0,
+          0.333
+        ],
+        [
+          "HO-6",
+          "Remove the Patient Master Index",
+          "material",
+          2,
+          0,
+          0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          "TOTAL",
+          "",
+          "all",
+          32,
+          12,
+          0,
+          0.727,
+          1.0,
+          0.842
+        ],
+        [
+          "TOTAL",
+          "",
+          "material",
+          26,
+          0,
+          6,
+          1.0,
+          0.812,
+          0.897
+        ]
+      ]
+    }
+  ],
+  "notes": [
+    "HO-1: missed nothing; extra ['Eligibility Service']; tier agreement 11/11",
+    "HO-2: missed nothing; extra ['Eligibility Service']; tier agreement 5/5",
+    "HO-3: missed nothing; extra ['Eligibility Service', 'MedRoute Clearinghouse']; tier agreement 5/5",
+    "HO-4: missed nothing; extra nothing; tier agreement 7/7",
+    "HO-5: missed nothing; extra nothing; tier agreement 2/2",
+    "HO-6: missed nothing; extra ['Claims Engine', 'Claims Submission', 'Clinical Data Warehouse', 'MedRoute Clearinghouse', 'Month-End Revenue Close', 'Nightly Claims Export', 'Patient Refund Disbursement', 'Statement Printer Service']; tier agreement 2/2"
+  ]
+}
