@@ -135,9 +135,15 @@ class Catalog:
         found: list[Mention] = []
         if self._re is not None:
             for m in self._re.finditer(text):
-                ids = self.by_key.get(norm_key(m.group(0)))
-                if ids and len(ids) == 1:
-                    found.append(Mention(next(iter(ids)), m.start(), m.end(), m.group(0)))
+                surface = m.group(0)
+                ids = self.by_key.get(norm_key(surface))
+                if not ids or len(ids) != 1:
+                    continue
+                # a single ordinary word ("operations", "finance") only names an entity when
+                # written the way the entity is named, i.e. capitalised
+                if " " not in surface.strip() and surface[:1].islower():
+                    continue
+                found.append(Mention(next(iter(ids)), m.start(), m.end(), surface))
         if self._head_re is not None:
             taken = [(m.start, m.end) for m in found]
             for m in self._head_re.finditer(text):

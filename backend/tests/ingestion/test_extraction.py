@@ -300,3 +300,17 @@ def test_pronoun_refers_to_previous_paragraph_in_same_section() -> None:
     }
     assert ("order-service", "WRITES_TO", "event-bus") in got
     assert not any(t == "tax-gateway" for _s, _r, t in got), "no pronoun carry-over across sections"
+
+
+def test_single_ordinary_words_only_match_when_capitalised() -> None:
+    cat = Catalog(
+        [
+            CatalogEntry("ops", "Operations", E.DEPARTMENT),
+            CatalogEntry("wms", "Warehouse System", E.SYSTEM),
+        ]
+    )
+    assert [m.entity_id for m in cat.mentions("Operations owns the warehouse system.")] == [
+        "ops",
+        "wms",
+    ]
+    assert [m.entity_id for m in cat.mentions("make our operations more efficient")] == []
