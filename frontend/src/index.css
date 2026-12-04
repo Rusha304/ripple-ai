@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.985 0.002 250);
+  --foreground: oklch(0.22 0.015 255);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.015 255);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.015 255);
+  --primary: oklch(0.47 0.09 215);
+  --primary-foreground: oklch(0.985 0.005 215);
+  --secondary: oklch(0.965 0.004 250);
+  --secondary-foreground: oklch(0.3 0.015 255);
+  --muted: oklch(0.965 0.004 250);
+  --muted-foreground: oklch(0.52 0.015 255);
+  --accent: oklch(0.955 0.012 215);
+  --accent-foreground: oklch(0.3 0.04 215);
+  --destructive: oklch(0.56 0.2 25);
+  --border: oklch(0.915 0.006 255);
+  --input: oklch(0.9 0.008 255);
+  --ring: oklch(0.6 0.09 215);
+  --sidebar: oklch(0.205 0.02 255);
+  --sidebar-foreground: oklch(0.86 0.01 255);
+  --sidebar-muted: oklch(0.62 0.015 255);
+  --sidebar-accent: oklch(0.27 0.025 255);
+
+  /* risk severity */
+  --sev-low: oklch(0.62 0.13 155);
+  --sev-moderate: oklch(0.74 0.14 80);
+  --sev-high: oklch(0.66 0.17 50);
+  --sev-critical: oklch(0.57 0.2 25);
+  --sev-unknown: oklch(0.65 0.01 255);
+
+  /* AI evidence labels */
+  --lbl-verified: oklch(0.55 0.12 160);
+  --lbl-supported: oklch(0.55 0.1 230);
+  --lbl-inferred: oklch(0.65 0.12 75);
+  --lbl-unsupported: oklch(0.57 0.19 25);
+
+  /* impact channels */
+  --ch-avail: oklch(0.6 0.19 27);
+  --ch-data: oklch(0.58 0.13 250);
+  --ch-contract: oklch(0.55 0.16 300);
+  --ch-compliance: oklch(0.68 0.14 75);
+  --ch-ownership: oklch(0.6 0.02 255);
+}
+
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sev-low: var(--sev-low);
+  --color-sev-moderate: var(--sev-moderate);
+  --color-sev-high: var(--sev-high);
+  --color-sev-critical: var(--sev-critical);
+  --color-sev-unknown: var(--sev-unknown);
+  --color-lbl-verified: var(--lbl-verified);
+  --color-lbl-supported: var(--lbl-supported);
+  --color-lbl-inferred: var(--lbl-inferred);
+  --color-lbl-unsupported: var(--lbl-unsupported);
+  --color-ch-avail: var(--ch-avail);
+  --color-ch-data: var(--ch-data);
+  --color-ch-contract: var(--ch-contract);
+  --color-ch-compliance: var(--ch-compliance);
+  --color-ch-ownership: var(--ch-ownership);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-background text-foreground font-sans text-[13.5px] leading-relaxed;
+    font-feature-settings: "cv11", "ss01";
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  h1, h2, h3 {
+    @apply tracking-tight text-foreground;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
