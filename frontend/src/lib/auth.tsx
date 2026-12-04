@@ -39,9 +39,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   )
 
   const signOut = useCallback(async () => {
-    await api.post("/auth/logout")
-    qc.clear()
-    qc.setQueryData(["me"], null)
+    try {
+      await api.post("/auth/logout")
+    } finally {
+      // set the session to empty first so mounted observers see it, then drop everything else
+      qc.setQueryData(["me"], null)
+      qc.removeQueries({ predicate: (q) => q.queryKey[0] !== "me" })
+    }
   }, [qc])
 
   const value = useMemo<AuthState>(() => {

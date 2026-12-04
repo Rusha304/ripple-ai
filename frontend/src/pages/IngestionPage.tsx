@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { AlertTriangle, CheckCircle2, FileText, Loader2, RotateCcw, ShieldAlert, Upload, XCircle } from "lucide-react"
-import { type DragEvent, useRef, useState } from "react"
+import { type DragEvent, useEffect, useRef, useState } from "react"
 import { useSearchParams } from "react-router"
 import { EmptyState, ErrorState, KeyValue, LoadingBlock, Mono, PageHeader, Section } from "@/components/common"
 import { Badge } from "@/components/ui/badge"
@@ -34,6 +34,14 @@ export default function IngestionPage() {
   })
   const reviews = useQuery({ queryKey: ["reviews", "open"], queryFn: () => api.get<ReviewItem[]>("/reviews?status=open") })
   const active = (jobs.data ?? []).filter((j) => j.status === "queued" || j.status === "running").length
+  // when background processing finishes, what it produced (documents, review items, graph) is new
+  const prevActive = useRef(active)
+  useEffect(() => {
+    if (prevActive.current > 0 && active === 0) {
+      for (const key of ["documents", "reviews", "graph", "system-status", "dashboard"]) qc.invalidateQueries({ queryKey: [key] })
+    }
+    prevActive.current = active
+  }, [active, qc])
 
   return (
     <div>

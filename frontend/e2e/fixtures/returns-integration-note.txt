@@ -1,0 +1,6 @@
+Returns integration note (SYNTHETIC test document)
+
+Returns
+
+The Returns Portal reads order history from the Order Management System.
+The Returns Portal also calls the Fraud Screening Service before approving a return.
