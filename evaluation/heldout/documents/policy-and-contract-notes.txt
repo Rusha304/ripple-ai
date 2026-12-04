@@ -1,0 +1,10 @@
+Tessaly Clinics - Compliance Office: Policy and Contract Notes
+SYNTHETIC DATA: fictional organisation created for evaluation.
+
+The Health Records Retention Policy applies to the Patient Records System and to the Clinical Data Warehouse: clinical records must be kept for ten years from the last visit.
+
+The Access Control Policy governs the Patient Master Index. It was written to satisfy the HIPAA Security Rule, and the Patient Records System is in scope of the HIPAA Security Rule as well.
+
+Under the Clearinghouse Services Agreement, MedRoute Clearinghouse must receive claim batches in the 837 format every calendar day. The Nightly Claims Export is bound by that agreement: a missed day triggers a service credit of 2,500 USD.
+
+Any change to the Claims Engine has to be signed off by the Compliance Office.

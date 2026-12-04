@@ -1,0 +1,19 @@
+Tessaly Clinics - Integration Overview
+SYNTHETIC DATA: fictional organisation created for evaluation.
+Prepared by the Integration Team
+
+1. Booking and identity
+
+Every booking made in the Scheduling Portal starts with a lookup against the Patient Master Index. If the index is down the portal cannot confirm who the patient is and refuses the booking.
+
+Once a booking is confirmed, the Scheduling Portal publishes the appointment to the Message Broker. The Patient Records System picks appointments up from the Message Broker, so a broker outage means charts are not prepared ahead of visits.
+
+2. Clinical data
+
+Lab results arrive through the Lab Results Gateway, which writes them into the Patient Records System. The gateway is run by the Integration Team.
+
+Each night the Clinical Data Warehouse is refreshed from the Patient Records System. Nobody has documented how strict that dependency is.
+
+3. Ownership
+
+The Patient Records System belongs to Clinical Operations. IT Services looks after the Message Broker and the Patient Master Index.

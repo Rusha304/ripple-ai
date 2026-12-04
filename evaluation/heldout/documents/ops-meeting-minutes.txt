@@ -1,0 +1,12 @@
+Tessaly Clinics - Operations sync, minutes
+SYNTHETIC DATA: fictional organisation created for evaluation.
+
+Attendees: Integration Team, Billing Operations, Clinical Operations.
+
+- Patient Intake was slow on Tuesday. Front-desk staff do Patient Intake in the Scheduling Portal, and they also open the Patient Records System to check allergies.
+
+- Billing Operations reminded everyone that the Statement Printer Service does not depend on the Message Broker any more; that link was removed last quarter.
+
+- The Eligibility Service is hosted by MedRoute Clearinghouse, which few people outside the Integration Team realised.
+
+- Action: Integration Team to confirm whether the Scheduling Portal still talks to the Eligibility Service directly. Nobody was sure.

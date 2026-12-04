@@ -1,0 +1,14 @@
+Tessaly Clinics - Revenue Cycle Runbook
+SYNTHETIC DATA: fictional organisation created for evaluation.
+
+Claims Submission is the Billing Operations process that turns completed visits into claims. It runs on the Claims Engine.
+
+Before a claim is built, the Claims Engine calls the Eligibility Service to check coverage. Claims are rejected up front when the Eligibility Service does not answer.
+
+The Claims Engine pulls visit details from the Patient Records System. Finished claims leave the building through the Nightly Claims Export, which reads from the Claims Engine and delivers the batch to MedRoute Clearinghouse.
+
+Month-End Revenue Close relies on the Nightly Claims Export having run for every day of the month. Finance staff also use the Clinical Data Warehouse during Month-End Revenue Close to reconcile visit counts.
+
+Patient Refund Disbursement needs the Claims Engine to work out the amount owed, and every refund must be approved by Billing Operations.
+
+Statements are produced by the Statement Printer Service, which reads balances from the Claims Engine.

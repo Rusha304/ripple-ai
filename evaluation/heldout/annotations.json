@@ -1,0 +1,73 @@
+{
+  "_note": "SYNTHETIC. Hand annotations for the held-out organisation (Tessaly Clinics). Written before any extraction or engine code existed and frozen by MANIFEST.sha256. Each relation reads 'source TYPE target'. 'required' must be found, 'optional' is defensible either way and is scored as neither hit nor miss, 'must_not' is a relation the text negates or leaves uncertain.",
+  "documents": {
+    "integration-overview.txt": {
+      "required": [
+        {"source": "Scheduling Portal", "type": "READS_FROM", "target": "Patient Master Index", "sentence": "Every booking made in the Scheduling Portal starts with a lookup against the Patient Master Index."},
+        {"source": "Scheduling Portal", "type": "WRITES_TO", "target": "Message Broker", "sentence": "Once a booking is confirmed, the Scheduling Portal publishes the appointment to the Message Broker."},
+        {"source": "Patient Records System", "type": "READS_FROM", "target": "Message Broker", "sentence": "The Patient Records System picks appointments up from the Message Broker, so a broker outage means charts are not prepared ahead of visits."},
+        {"source": "Lab Results Gateway", "type": "WRITES_TO", "target": "Patient Records System", "sentence": "Lab results arrive through the Lab Results Gateway, which writes them into the Patient Records System."},
+        {"source": "Lab Results Gateway", "type": "OWNED_BY", "target": "Integration Team", "sentence": "The gateway is run by the Integration Team."},
+        {"source": "Clinical Data Warehouse", "type": "READS_FROM", "target": "Patient Records System", "sentence": "Each night the Clinical Data Warehouse is refreshed from the Patient Records System."},
+        {"source": "Patient Records System", "type": "OWNED_BY", "target": "Clinical Operations", "sentence": "The Patient Records System belongs to Clinical Operations."},
+        {"source": "Message Broker", "type": "OWNED_BY", "target": "IT Services", "sentence": "IT Services looks after the Message Broker and the Patient Master Index."},
+        {"source": "Patient Master Index", "type": "OWNED_BY", "target": "IT Services", "sentence": "IT Services looks after the Message Broker and the Patient Master Index."}
+      ],
+      "optional": [],
+      "must_not": []
+    },
+    "revenue-cycle-runbook.txt": {
+      "required": [
+        {"source": "Claims Submission", "type": "OWNED_BY", "target": "Billing Operations", "sentence": "Claims Submission is the Billing Operations process that turns completed visits into claims."},
+        {"source": "Claims Submission", "type": "DEPENDS_ON", "target": "Claims Engine", "sentence": "It runs on the Claims Engine."},
+        {"source": "Claims Engine", "type": "DEPENDS_ON", "target": "Eligibility Service", "sentence": "Before a claim is built, the Claims Engine calls the Eligibility Service to check coverage."},
+        {"source": "Claims Engine", "type": "READS_FROM", "target": "Patient Records System", "sentence": "The Claims Engine pulls visit details from the Patient Records System."},
+        {"source": "Nightly Claims Export", "type": "READS_FROM", "target": "Claims Engine", "sentence": "Finished claims leave the building through the Nightly Claims Export, which reads from the Claims Engine and delivers the batch to MedRoute Clearinghouse."},
+        {"source": "Nightly Claims Export", "type": "INTEGRATES_WITH", "target": "MedRoute Clearinghouse", "sentence": "Finished claims leave the building through the Nightly Claims Export, which reads from the Claims Engine and delivers the batch to MedRoute Clearinghouse."},
+        {"source": "Month-End Revenue Close", "type": "DEPENDS_ON", "target": "Nightly Claims Export", "sentence": "Month-End Revenue Close relies on the Nightly Claims Export having run for every day of the month."},
+        {"source": "Month-End Revenue Close", "type": "USES", "target": "Clinical Data Warehouse", "sentence": "Finance staff also use the Clinical Data Warehouse during Month-End Revenue Close to reconcile visit counts."},
+        {"source": "Patient Refund Disbursement", "type": "DEPENDS_ON", "target": "Claims Engine", "sentence": "Patient Refund Disbursement needs the Claims Engine to work out the amount owed, and every refund must be approved by Billing Operations."},
+        {"source": "Patient Refund Disbursement", "type": "REQUIRES_APPROVAL_FROM", "target": "Billing Operations", "sentence": "Patient Refund Disbursement needs the Claims Engine to work out the amount owed, and every refund must be approved by Billing Operations."},
+        {"source": "Statement Printer Service", "type": "READS_FROM", "target": "Claims Engine", "sentence": "Statements are produced by the Statement Printer Service, which reads balances from the Claims Engine."}
+      ],
+      "optional": [
+        {"source": "Nightly Claims Export", "type": "WRITES_TO", "target": "MedRoute Clearinghouse", "sentence": "delivers the batch to MedRoute Clearinghouse"}
+      ],
+      "must_not": []
+    },
+    "policy-and-contract-notes.txt": {
+      "required": [
+        {"source": "Patient Records System", "type": "GOVERNED_BY", "target": "Health Records Retention Policy", "sentence": "The Health Records Retention Policy applies to the Patient Records System and to the Clinical Data Warehouse: clinical records must be kept for ten years from the last visit."},
+        {"source": "Clinical Data Warehouse", "type": "GOVERNED_BY", "target": "Health Records Retention Policy", "sentence": "The Health Records Retention Policy applies to the Patient Records System and to the Clinical Data Warehouse: clinical records must be kept for ten years from the last visit."},
+        {"source": "Patient Master Index", "type": "GOVERNED_BY", "target": "Access Control Policy", "sentence": "The Access Control Policy governs the Patient Master Index."},
+        {"source": "Access Control Policy", "type": "CONSTRAINED_BY", "target": "HIPAA Security Rule", "sentence": "It was written to satisfy the HIPAA Security Rule, and the Patient Records System is in scope of the HIPAA Security Rule as well."},
+        {"source": "Patient Records System", "type": "CONSTRAINED_BY", "target": "HIPAA Security Rule", "sentence": "It was written to satisfy the HIPAA Security Rule, and the Patient Records System is in scope of the HIPAA Security Rule as well."},
+        {"source": "Nightly Claims Export", "type": "CONSTRAINED_BY", "target": "Clearinghouse Services Agreement", "sentence": "The Nightly Claims Export is bound by that agreement: a missed day triggers a service credit of 2,500 USD."},
+        {"source": "Claims Engine", "type": "REQUIRES_APPROVAL_FROM", "target": "Compliance Office", "sentence": "Any change to the Claims Engine has to be signed off by the Compliance Office."}
+      ],
+      "optional": [
+        {"source": "MedRoute Clearinghouse", "type": "CONSTRAINED_BY", "target": "Clearinghouse Services Agreement", "sentence": "Under the Clearinghouse Services Agreement, MedRoute Clearinghouse must receive claim batches in the 837 format every calendar day."}
+      ],
+      "must_not": []
+    },
+    "ops-meeting-minutes.txt": {
+      "required": [
+        {"source": "Patient Intake", "type": "USES", "target": "Scheduling Portal", "sentence": "Front-desk staff do Patient Intake in the Scheduling Portal, and they also open the Patient Records System to check allergies."},
+        {"source": "Patient Intake", "type": "USES", "target": "Patient Records System", "sentence": "Front-desk staff do Patient Intake in the Scheduling Portal, and they also open the Patient Records System to check allergies."},
+        {"source": "Eligibility Service", "type": "DEPENDS_ON", "target": "MedRoute Clearinghouse", "sentence": "The Eligibility Service is hosted by MedRoute Clearinghouse, which few people outside the Integration Team realised."}
+      ],
+      "optional": [],
+      "must_not": [
+        {"source": "Statement Printer Service", "type": "DEPENDS_ON", "target": "Message Broker", "sentence": "the Statement Printer Service does not depend on the Message Broker any more; that link was removed last quarter.", "why": "explicitly negated"},
+        {"source": "Scheduling Portal", "type": "DEPENDS_ON", "target": "Eligibility Service", "sentence": "Integration Team to confirm whether the Scheduling Portal still talks to the Eligibility Service directly. Nobody was sure.", "why": "stated as unknown"}
+      ]
+    }
+  },
+  "equivalence": {
+    "_note": "A predicted relation also counts as a 'dependency-equivalent' hit when it connects the same ordered pair with any type in the same family as the annotation. Exact-type and family-level scores are both reported.",
+    "families": [
+      ["DEPENDS_ON", "USES", "READS_FROM"],
+      ["GOVERNED_BY", "CONSTRAINED_BY"]
+    ]
+  }
+}

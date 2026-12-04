@@ -1,0 +1,74 @@
+{
+  "_note": "SYNTHETIC. Human-judgement labels for the held-out organisation, written by reading the documents and reasoning about the business, not by running or hand-simulating the engine's rule table. Frozen by MANIFEST.sha256 before the engine existed. 'impacted' = a knowledgeable person would say this is hit by the change. 'at_risk' = hit next if the directly obligated things are not adapted. 'marginal' = defensible either way; scored as neither hit nor miss. Anything else the engine reports counts as a false positive. The graph for these scenarios is the one defined by annotations.json (required relations only, strengths unknown).",
+  "scenarios": [
+    {
+      "id": "HO-1",
+      "title": "Decommission the Message Broker",
+      "change": {"kind": "REMOVE", "targets": ["Message Broker"]},
+      "impacted": [
+        "Scheduling Portal", "Patient Records System", "Clinical Data Warehouse", "Claims Engine",
+        "Patient Intake", "Claims Submission", "Nightly Claims Export", "Patient Refund Disbursement",
+        "Statement Printer Service", "Month-End Revenue Close", "MedRoute Clearinghouse"
+      ],
+      "at_risk": [],
+      "marginal": ["Lab Results Gateway"],
+      "reasoning": "The portal can no longer publish appointments and the records system stops receiving them. Everything fed from the records system degrades with it, down to claims, refunds, statements, the nightly export and month-end close. The clearinghouse stops receiving complete batches. The lab gateway keeps writing results; whether it is 'impacted' is arguable. The Eligibility Service is hosted by the vendor and keeps working."
+    },
+    {
+      "id": "HO-2",
+      "title": "Change the Claims Engine interface",
+      "change": {"kind": "MODIFY_INTERFACE", "targets": ["Claims Engine"]},
+      "impacted": [
+        "Nightly Claims Export", "Statement Printer Service", "Claims Submission", "Patient Refund Disbursement"
+      ],
+      "at_risk": ["Month-End Revenue Close"],
+      "marginal": ["MedRoute Clearinghouse"],
+      "reasoning": "Everything that calls or reads the engine has to be adapted. If the export is not adapted, month-end close is next, and the clearinghouse may stop receiving batches. The engine's own inputs (records system, eligibility) are not affected by a change to its interface."
+    },
+    {
+      "id": "HO-3",
+      "title": "Revise the Health Records Retention Policy",
+      "change": {"kind": "POLICY_CHANGE", "targets": ["Health Records Retention Policy"]},
+      "impacted": ["Patient Records System", "Clinical Data Warehouse"],
+      "at_risk": ["Claims Engine", "Month-End Revenue Close", "Patient Intake"],
+      "marginal": [
+        "Nightly Claims Export", "Statement Printer Service", "Claims Submission", "Patient Refund Disbursement"
+      ],
+      "reasoning": "The two governed stores must comply. If their retention behaviour changes, their direct readers are exposed. Second-order readers are arguable. The vendor and the vendor-hosted eligibility check are not affected."
+    },
+    {
+      "id": "HO-4",
+      "title": "Terminate MedRoute Clearinghouse",
+      "change": {"kind": "REMOVE", "targets": ["MedRoute Clearinghouse"]},
+      "impacted": [
+        "Eligibility Service", "Nightly Claims Export", "Claims Engine", "Claims Submission",
+        "Patient Refund Disbursement", "Statement Printer Service", "Month-End Revenue Close"
+      ],
+      "at_risk": [],
+      "marginal": [],
+      "reasoning": "The vendor hosts eligibility and receives the export. Without eligibility the engine rejects claims, which stops submission, refunds and statements. The export has nowhere to deliver, so close is exposed."
+    },
+    {
+      "id": "HO-5",
+      "title": "Dissolve IT Services",
+      "change": {"kind": "ORG_CHANGE", "targets": ["IT Services"]},
+      "impacted": ["Message Broker", "Patient Master Index"],
+      "at_risk": [],
+      "marginal": [],
+      "reasoning": "The two systems it looks after need a new owner. Nothing stops working because of an ownership change."
+    },
+    {
+      "id": "HO-6",
+      "title": "Remove the Patient Master Index",
+      "change": {"kind": "REMOVE", "targets": ["Patient Master Index"]},
+      "impacted": ["Scheduling Portal", "Patient Intake"],
+      "at_risk": [],
+      "marginal": ["Message Broker", "Patient Records System"],
+      "reasoning": "The portal refuses bookings, so intake stops. Fewer appointments reach the broker and the records system, which is a data effect that could be argued either way. Billing and month-end are not meaningfully affected."
+    }
+  ],
+  "scoring": {
+    "_note": "Declared before any measurement. Two readings are reported for every scenario: (a) everything the engine reports in either tier, and (b) only what it reports at or above the material threshold. Marginal items are removed from both prediction and expectation before scoring.",
+    "material_threshold": 0.5
+  }
+}
