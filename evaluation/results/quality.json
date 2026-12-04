@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T08:30:57+00:00",
+  "generated_at": "2026-12-04T08:36:05+00:00",
   "environment": {
     "python": "3.13.14",
     "machine": "arm64",
@@ -71,6 +71,42 @@
           "93.6% of 1877 statements (whole backend 82.7%)",
           "\u2265 90%",
           "met"
+        ],
+        [
+          "Structured output validity (qwen2.5:7b)",
+          "6/6 calls schema-valid on the first attempt; 0 failed after the corrective retry",
+          "valid",
+          "met"
+        ],
+        [
+          "Unsupported factual claim rate (qwen2.5:7b)",
+          "6/22 = 27% unsupported; inferred 15, supported 1, unsupported 6",
+          "low, and labelled",
+          "measured"
+        ],
+        [
+          "Policy findings vs manual annotation (qwen2.5:7b)",
+          "1/2 expected obligations found and supported",
+          "all",
+          "missed"
+        ],
+        [
+          "Structured output validity (qwen3:4b)",
+          "6/6 calls schema-valid on the first attempt; 0 failed after the corrective retry",
+          "valid",
+          "met"
+        ],
+        [
+          "Unsupported factual claim rate (qwen3:4b)",
+          "7/22 = 32% unsupported; inferred 9, unsupported 7, verified 6",
+          "low, and labelled",
+          "measured"
+        ],
+        [
+          "Policy findings vs manual annotation (qwen3:4b)",
+          "0/2 expected obligations found and supported",
+          "all",
+          "missed"
         ]
       ]
     }
