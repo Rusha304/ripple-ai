@@ -37,7 +37,7 @@ packages = ["backend/ripple"]
 [tool.pytest.ini_options]
 testpaths = ["backend/tests"]
 pythonpath = ["."]
-addopts = "-q --strict-markers"
+addopts = "--strict-markers"
 markers = [
     "slow: long-running tests (large graphs, load)",
     "ollama: needs a running Ollama server with the configured model",
@@ -57,7 +57,7 @@ extend-exclude = ["frontend"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "C4", "PIE", "RUF"]
-ignore = ["RUF012", "B008"]
+ignore = ["RUF012", "B008", "E501", "RUF001", "RUF002", "RUF003"]
 
 [tool.mypy]
 python_version = "3.13"

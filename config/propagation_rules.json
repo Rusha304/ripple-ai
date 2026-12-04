@@ -1,0 +1,66 @@
+{
+  "_doc": "Change-specific propagation rules. Edge convention: 'A TYPE B'. 'backward' flows impact from B (target) to A (source); 'forward' from A to B; 'both' applies backward and forward. For each flow: impact arriving at the origin node on channel AVAIL or DATA continues to the receiving node on the listed channel, multiplied by coef and, if use_strength, by the edge strength. Labels are one-hop obligations that never propagate. Coefficients are documented heuristics, not probabilities.",
+  "version": "2026.12.1",
+  "relations": {
+    "DEPENDS_ON": {
+      "flows": [
+        {"direction": "backward", "use_strength": true, "avail": {"to": "AVAIL", "coef": 1.0}, "data": {"to": "DATA", "coef": 0.6}}
+      ],
+      "contract": {"direction": "backward", "coef": 0.9, "use_strength": true}
+    },
+    "USES": {
+      "flows": [
+        {"direction": "backward", "use_strength": true, "avail": {"to": "AVAIL", "coef": 0.9}, "data": {"to": "DATA", "coef": 0.5}}
+      ],
+      "contract": {"direction": "backward", "coef": 0.7, "use_strength": true}
+    },
+    "READS_FROM": {
+      "flows": [
+        {"direction": "backward", "use_strength": true, "avail": {"to": "AVAIL", "coef": 0.9}, "data": {"to": "DATA", "coef": 0.8}}
+      ],
+      "contract": {"direction": "backward", "coef": 0.9, "use_strength": true}
+    },
+    "WRITES_TO": {
+      "flows": [
+        {"direction": "forward", "use_strength": true, "avail": {"to": "DATA", "coef": 0.8}, "data": {"to": "DATA", "coef": 0.8}},
+        {"direction": "backward", "use_strength": false, "avail": {"to": "AVAIL", "coef": 0.3}, "data": null}
+      ],
+      "contract": {"direction": "backward", "coef": 0.8, "use_strength": false}
+    },
+    "INTEGRATES_WITH": {
+      "flows": [
+        {"direction": "both", "use_strength": true, "avail": {"to": "AVAIL", "coef": 0.6}, "data": {"to": "DATA", "coef": 0.6}}
+      ],
+      "contract": {"direction": "both", "coef": 0.8, "use_strength": true}
+    },
+    "PROVIDES_SERVICE_TO": {
+      "flows": [
+        {"direction": "forward", "use_strength": true, "avail": {"to": "AVAIL", "coef": 1.0}, "data": {"to": "DATA", "coef": 0.6}}
+      ],
+      "contract": {"direction": "forward", "coef": 0.9, "use_strength": true}
+    },
+    "OWNED_BY": {
+      "flows": [],
+      "ownership": {"direction": "backward", "coef": 0.8, "use_strength": false},
+      "compliance_scope": {"direction": "backward", "coef": 0.8, "use_strength": false}
+    },
+    "GOVERNED_BY": {
+      "flows": [],
+      "compliance": {"direction": "backward", "coef": 1.0, "use_strength": false}
+    },
+    "CONSTRAINED_BY": {
+      "flows": [],
+      "compliance": {"direction": "backward", "coef": 1.0, "use_strength": false}
+    },
+    "REQUIRES_APPROVAL_FROM": {
+      "flows": [],
+      "ownership": {"direction": "backward", "coef": 0.5, "use_strength": false}
+    }
+  },
+  "carries": {
+    "CONTRACT": {"to": "AVAIL", "coef": 0.5},
+    "COMPLIANCE": {"to": "DATA", "coef": 0.5}
+  },
+  "compliance_max_hops": 3,
+  "unknown_strength": 1.0
+}

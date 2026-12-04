@@ -1,0 +1,13 @@
+{
+  "_doc": "Analysis bounds. Every bound that prunes a result is disclosed in the result's 'limits' section.",
+  "max_depth": 6,
+  "min_impact": 0.05,
+  "max_visited": 5000,
+  "material_threshold": 0.5,
+  "alternative_predecessors": 3,
+  "spof": {
+    "min_critical_processes": 2,
+    "threshold": 0.5,
+    "critical_levels": ["high", "critical"]
+  }
+}
