@@ -1,89 +1,80 @@
 # Implementation checklist
 
-Status of every piece of functionality. `[x]` done and tested, `[~]` in progress, `[ ]` pending, `[!]` blocked (with reason).
+`[x]` done and tested · `[~]` partial (see note) · `[ ]` not done
 
 ## 1. Foundations
-- [x] Repository skeleton, Python 3.13 environment (`uv`), lint / type / test tooling
-- [x] Requirements, acceptance criteria and pinned definitions (`docs/requirements.md`)
-- [x] First architecture decision records
+- [x] Repository, Python 3.13 with `uv`, Ruff, mypy (strict), pytest, Hypothesis
+- [x] Requirements, acceptance criteria and pinned definitions ([requirements.md](requirements.md))
+- [x] Architecture decision records 0001–0008
 
 ## 2. Contracts and ground truth
-- [ ] Domain types and enums
-- [ ] Propagation rule table with load-time validation
-- [ ] Hand-computed graph fixtures
-- [ ] Held-out organisation: prose documents, annotations, expected impacts (hash-frozen)
-- [ ] Evaluation harness (precision / recall / F1, reproducibility, isolation)
+- [x] Domain types, change kinds, channels, tiers
+- [x] Propagation rule table as configuration, validated at load, hashed into results
+- [x] Hand-computed engine fixtures
+- [x] Held-out organisation: documents, annotations, impact labels, hash-frozen before any engine code
+- [x] Evaluation harness: precision, recall, F1, citation validity, reproducibility, isolation, recovery, coverage
 
-## 3. Vertical slice
-- [ ] SQLite schema and repositories
-- [ ] Sign-in and roles
-- [ ] One structured assessment end to end through the API
-- [ ] React shell with sign-in and assessment view
-- [ ] First Playwright test
+## 3. Vertical slice → full application
+- [x] SQLite schema (WAL, indexes, partial unique indexes, FTS5, append-only audit triggers)
+- [x] Sign-in, roles, server-side permissions, separation of duties
+- [x] Assessments end to end through the API and UI
+- [x] Playwright journey covering all 14 acceptance criteria, with no model available
 
 ## 4. Deterministic engine
-- [ ] Graph views (base, overlay) and fingerprinting
-- [ ] Change seeding and best-first propagation with Pareto labels
-- [ ] Impacted and at-risk tiers, paths, impacted-inputs counts
-- [ ] SCC / cycles, topological ordering, shortest paths, graph diff
-- [ ] Single-point-of-failure analysis
-- [ ] Risk engine with factor breakdown, interval and evidence confidence
-- [ ] Implementation-plan generator
-- [ ] Brute-force oracle and property tests
+- [x] Read-only graph views, base and copy-on-write overlay, fingerprints
+- [x] Change seeding for every change kind; best-first propagation with Pareto labels (exact depth bound)
+- [x] Impacted and at-risk tiers, strongest paths, inputs hit, alternative predecessors
+- [x] Strongly connected components, cycles, condensation order, shortest paths, graph diff, local new-cycle detection
+- [x] Single-point-of-failure analysis
+- [x] Risk factors with intervals, coverage, financial exposure only from recorded figures, separate evidence confidence
+- [x] Implementation plans (topological, cycle-aware, sources badged)
+- [x] Brute-force oracle and property tests (depth monotonicity, strength monotonicity, overlay equivalence, load-order determinism, cross-process hashes)
 
 ## 5. Versioning, ingestion, provenance
-- [ ] Versioned graph storage, change-sets, stale-base rejection, as-of loads
-- [ ] Parsers: TXT, CSV, JSON, PDF, DOCX
-- [ ] Structured and rule-based extraction, entity resolution
-- [ ] Evidence, provenance-aware retirement, incremental re-ingestion
-- [ ] Review queue: ambiguous entities, conflicts, inferred relationships
-- [ ] Full-text retrieval (FTS5) and entity-anchored retrieval
-- [ ] Demo enterprise and its documents
-- [ ] Scalable synthetic graph generator
+- [x] Interval-versioned storage, change-sets, stale-base rejection, as-of loads, merges with redirects
+- [x] Parsers: TXT, Markdown, CSV, JSON, PDF (pypdf), DOCX
+- [x] Structured mappers, rule-based prose extraction (negation and hedge aware), entity resolution
+- [x] Append-only evidence, provenance-aware retirement, incremental re-ingestion
+- [x] Review queue: inferred relationships, conflicts, ambiguous and unknown entities, hedged claims, injection flags
+- [x] Retrieval: source documents, evidence, FTS5
+- [x] Synthetic demo enterprise (41 documents in 6 formats) and scalable generator (to 100k+ entities)
 
 ## 6. AI reasoning
-- [ ] Ollama client with structured outputs, timeouts, retry, circuit breaker
-- [ ] Tasks: interpretation, extraction, policy reading, narrative
-- [ ] Evidence validators and support labels
-- [ ] Prompt-injection defences
-- [ ] Measured model selection
+- [x] Ollama client: schemas, timeouts, corrective retry, circuit breaker, memo by digest
+- [x] Tasks: change interpretation, extraction for unresolved passages, policy review, narrative and mitigations
+- [x] Validators and labels (verified, supported, inferred, unsupported)
+- [x] Prompt-injection defences (scanning, exclusion, data wrapping, no tools)
+- [x] Measured model selection (qwen2.5:7b vs qwen3:4b)
 
 ## 7. Planner and simulation
-- [ ] Deterministic router and entity linking
-- [ ] Operation plan, budgets, bounded retries, partial results, trace
-- [ ] Stored-result reuse and in-flight de-duplication
-- [ ] Overlay graph, typed ops, phased strategies, comparison
-- [ ] Custom scenarios
+- [x] Rule-first router, dependency questions without assessments, clarification when unresolved
+- [x] Operation selection with reasons, budgets, partial results, execution trace
+- [x] Stored-result reuse and in-flight de-duplication
+- [x] Phased strategies on overlays, comparison, before and after, isolation proof
+- [x] Custom scenarios (UI builder and API)
 
 ## 8. Frontend
-- [ ] Executive dashboard
-- [ ] Graph explorer
-- [ ] Ingestion workspace and review queue
-- [ ] New change assessment
-- [ ] Impact assessment workspace
-- [ ] What-if simulation workspace
-- [ ] Implementation planner
-- [ ] History and audit trail
-- [ ] Engineering analytics
+- [x] Overview · graph explorer · ingestion and review · new assessment · impact workspace · implementation planner · simulation · history and audit · engineering analytics
+- [~] Responsive layout is designed for desktop and tablet widths; phone layouts are usable but not optimised
 
 ## 9. Benchmarks
-- [ ] Full vs incremental ingestion
-- [ ] Stored vs fresh assessments
-- [ ] Graph-only vs hybrid execution
-- [ ] Full-context vs relevant-context retrieval
-- [ ] Full-copy vs delta simulation
-- [ ] Traversal across graph sizes, memory and CPU
-- [ ] Load test
+- [x] Full versus incremental ingestion
+- [x] Fresh versus stored assessments, API latency
+- [x] Graph-only versus hybrid execution
+- [x] Relevant versus full context
+- [x] Full copy versus delta simulation (with the profiling-driven optimisation)
+- [x] Traversal across graph sizes, memory
+- [ ] Sustained load test (Locust or similar): not run; concurrency is covered by tests only
 
 ## 10. Testing
-- [ ] Unit, integration, property, regression
-- [ ] Concurrency and security tests
-- [ ] End-to-end journey, including model unavailable
-- [ ] Continuous integration workflow
+- [x] 112 backend tests: unit, property, integration, API, concurrency, security-related
+- [x] End-to-end: journey, server-side role enforcement, dependency questions
+- [x] CI workflow (lint, types, tests with coverage, deterministic evaluation, demo reproducibility, end-to-end)
+- [~] Frontend component unit tests: none; covered by end-to-end tests only
 
 ## 11. Documentation
-- [ ] README and setup
-- [ ] Architecture, diagram, data model, API
-- [ ] ADRs, complexity analysis, evaluation methodology
-- [ ] Benchmark report, security notes, limitations, scaling strategy
-- [ ] Demonstration walkthrough
+- [x] README and setup
+- [x] Architecture with diagrams, data model, API
+- [x] ADRs, algorithms and complexity, evaluation methodology and results
+- [x] Benchmark report, security and reliability, limitations and scaling strategy
+- [x] Demonstration walkthrough
