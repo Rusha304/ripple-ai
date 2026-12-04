@@ -1,0 +1,26 @@
+source,relation,target,strength,criticality,record_source
+E-commerce Storefront,DEPENDS_ON,Identity Provider,0.9,critical,SYNTHETIC
+Customer Portal,DEPENDS_ON,Identity Provider,1.0,critical,SYNTHETIC
+Billing API,DEPENDS_ON,Identity Provider,1.0,critical,SYNTHETIC
+Support Ticketing System,DEPENDS_ON,Identity Provider,1.0,,SYNTHETIC
+CRM Platform,DEPENDS_ON,Identity Provider,1.0,,SYNTHETIC
+HR Information System,DEPENDS_ON,Identity Provider,1.0,,SYNTHETIC
+Payroll System,DEPENDS_ON,Identity Provider,1.0,critical,SYNTHETIC
+General Ledger,DEPENDS_ON,Identity Provider,1.0,critical,SYNTHETIC
+Collections Workbench,DEPENDS_ON,Identity Provider,,,SYNTHETIC
+Expense Management App,DEPENDS_ON,Identity Provider,,,SYNTHETIC
+Order Management System,WRITES_TO,Message Bus,0.8,high,SYNTHETIC
+Inventory Management System,READS_FROM,Message Bus,0.9,high,SYNTHETIC
+Legacy Billing System,WRITES_TO,Message Bus,0.7,,SYNTHETIC
+Shipping Integration Hub,READS_FROM,Message Bus,0.9,high,SYNTHETIC
+Marketing Automation Platform,READS_FROM,Message Bus,0.5,,SYNTHETIC
+Email Notification Service,READS_FROM,Message Bus,0.8,,SYNTHETIC
+Customer Analytics Platform,READS_FROM,Data Lake,0.9,,SYNTHETIC
+Marketing Automation Platform,USES,CRM Platform,0.9,,SYNTHETIC
+Marketing Automation Platform,USES,Email Notification Service,0.9,,SYNTHETIC
+CRM Platform,READS_FROM,Customer Master Database,1.0,high,SYNTHETIC
+Support Ticketing System,READS_FROM,CRM Platform,0.8,,SYNTHETIC
+Support Ticketing System,USES,Knowledge Base,0.4,,SYNTHETIC
+Knowledge Base,DEPENDS_ON,CRM Platform,0.3,,SYNTHETIC
+HR Information System,INTEGRATES_WITH,Payroll System,0.9,high,SYNTHETIC
+Audit Logging Service,WRITES_TO,Data Lake,0.4,,SYNTHETIC

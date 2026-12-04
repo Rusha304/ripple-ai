@@ -1,0 +1,37 @@
+source,relation,target,strength,criticality,record_source
+Invoicing,DEPENDS_ON,Invoice Generator,1.0,critical,SYNTHETIC
+Invoicing,DEPENDS_ON,Legacy Billing System,1.0,critical,SYNTHETIC
+Invoicing,USES,Email Notification Service,0.6,,SYNTHETIC
+Payment Collection,DEPENDS_ON,Payment Gateway Adapter,1.0,critical,SYNTHETIC
+Payment Collection,DEPENDS_ON,Billing API,0.9,critical,SYNTHETIC
+Customer Refunds,DEPENDS_ON,Refund Service,1.0,high,SYNTHETIC
+Month-End Close,DEPENDS_ON,General Ledger,1.0,critical,SYNTHETIC
+Month-End Close,USES,Revenue Recognition Engine,0.9,critical,SYNTHETIC
+Revenue Recognition,DEPENDS_ON,Revenue Recognition Engine,1.0,critical,SYNTHETIC
+Financial Reporting,DEPENDS_ON,Financial Reporting Warehouse,1.0,critical,SYNTHETIC
+Financial Reporting,USES,General Ledger,0.9,,SYNTHETIC
+Order Fulfilment,DEPENDS_ON,Order Management System,1.0,critical,SYNTHETIC
+Order Fulfilment,DEPENDS_ON,Warehouse Management System,0.9,critical,SYNTHETIC
+Order Fulfilment,USES,Shipping Integration Hub,0.9,,SYNTHETIC
+Customer Onboarding,USES,CRM Platform,0.9,,SYNTHETIC
+Customer Onboarding,USES,Customer Portal,0.7,,SYNTHETIC
+Subscription Renewal,DEPENDS_ON,Subscription Service,1.0,high,SYNTHETIC
+Subscription Renewal,USES,Payment Gateway Adapter,0.9,,SYNTHETIC
+Dunning and Collections,DEPENDS_ON,Dunning Service,0.9,,SYNTHETIC
+Dunning and Collections,USES,Collections Workbench,0.8,,SYNTHETIC
+Sales Tax Filing,DEPENDS_ON,Tax Calculation Service,0.8,high,SYNTHETIC
+Sales Tax Filing,USES,Financial Reporting Warehouse,0.7,,SYNTHETIC
+Payroll Run,DEPENDS_ON,Payroll System,1.0,critical,SYNTHETIC
+Employee Onboarding,USES,HR Information System,0.9,,SYNTHETIC
+Support Case Resolution,DEPENDS_ON,Support Ticketing System,1.0,high,SYNTHETIC
+Support Case Resolution,USES,Knowledge Base,0.5,,SYNTHETIC
+Campaign Execution,DEPENDS_ON,Marketing Automation Platform,0.9,,SYNTHETIC
+Campaign Execution,USES,Customer Analytics Platform,0.6,,SYNTHETIC
+Returns Processing,DEPENDS_ON,Returns Portal,0.8,,SYNTHETIC
+Returns Processing,DEPENDS_ON,Refund Service,0.9,high,SYNTHETIC
+Inventory Replenishment,DEPENDS_ON,Inventory Management System,1.0,high,SYNTHETIC
+Sales Pipeline Management,DEPENDS_ON,CRM Platform,1.0,,SYNTHETIC
+Vendor Payments,USES,General Ledger,0.8,,SYNTHETIC
+Quarterly SOX Audit,USES,Audit Logging Service,0.8,,SYNTHETIC
+Quarterly SOX Audit,USES,Financial Reporting Warehouse,0.7,,SYNTHETIC
+Chargeback Handling,DEPENDS_ON,Chargeback Manager,1.0,,SYNTHETIC

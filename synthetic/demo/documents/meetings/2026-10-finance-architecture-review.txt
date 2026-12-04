@@ -1,0 +1,11 @@
+Finance architecture review (October)
+
+SYNTHETIC DATA - fictional company generated for the Ripple demo. Not real.
+
+Discussion
+
+The Inventory Management System depends on the Order Management System for reservations, and the Order Management System depends on the Inventory Management System for stock checks.
+
+The Payroll System integrates with the General Ledger at each pay period.
+
+Without the Tax Calculation Service, the Invoice Generator cannot produce a compliant invoice.

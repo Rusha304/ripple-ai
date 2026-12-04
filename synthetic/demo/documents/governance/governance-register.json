@@ -1,0 +1,301 @@
+{
+  "_note": "SYNTHETIC DATA - fictional company generated for the Ripple demo. Not real.",
+  "title": "Kestrel Ridge Retail - governance register",
+  "entities": [
+    {
+      "name": "Financial Records Retention Policy",
+      "type": "policy",
+      "owner": "Compliance"
+    },
+    {
+      "name": "Finance Data Archiving Standard",
+      "type": "policy",
+      "owner": "Finance"
+    },
+    {
+      "name": "Refund Approval Policy",
+      "type": "policy",
+      "owner": "Finance"
+    },
+    {
+      "name": "Change Management Policy",
+      "type": "policy",
+      "owner": "Engineering"
+    },
+    {
+      "name": "Access Control Policy",
+      "type": "policy",
+      "owner": "Compliance"
+    },
+    {
+      "name": "Customer Data Privacy Policy",
+      "type": "policy",
+      "owner": "Privacy Office"
+    },
+    {
+      "name": "Payment Card Handling Policy",
+      "type": "policy",
+      "owner": "Compliance"
+    },
+    {
+      "name": "Vendor Risk Policy",
+      "type": "policy",
+      "owner": "Compliance"
+    },
+    {
+      "name": "Paylance Payment Services Agreement",
+      "type": "contract",
+      "owner": "Payments Engineering",
+      "penalty_per_day_usd": 20000
+    },
+    {
+      "name": "Enterprise Customer Billing SLA",
+      "type": "contract",
+      "owner": "Accounts Receivable",
+      "penalty_per_day_usd": 15000
+    },
+    {
+      "name": "Taxonomy Tax Cloud Subscription",
+      "type": "contract",
+      "owner": "Tax Team"
+    },
+    {
+      "name": "Parcelwise Carrier Agreement",
+      "type": "contract",
+      "owner": "Fulfilment Operations",
+      "penalty_per_day_usd": 5000
+    },
+    {
+      "name": "Paystream Payroll Services Agreement",
+      "type": "contract",
+      "owner": "People Systems Team"
+    },
+    {
+      "name": "SOX Financial Controls",
+      "type": "compliance_requirement",
+      "owner": "Internal Audit"
+    },
+    {
+      "name": "PCI DSS",
+      "type": "compliance_requirement",
+      "owner": "Compliance"
+    },
+    {
+      "name": "GDPR",
+      "type": "compliance_requirement",
+      "owner": "Privacy Office"
+    },
+    {
+      "name": "Sales Tax Compliance",
+      "type": "compliance_requirement",
+      "owner": "Tax Team"
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Legacy Billing System",
+      "relation": "CONSTRAINED_BY",
+      "target": "SOX Financial Controls",
+      "criticality": "critical"
+    },
+    {
+      "source": "General Ledger",
+      "relation": "CONSTRAINED_BY",
+      "target": "SOX Financial Controls",
+      "criticality": "critical"
+    },
+    {
+      "source": "Revenue Recognition Engine",
+      "relation": "CONSTRAINED_BY",
+      "target": "SOX Financial Controls",
+      "criticality": "high"
+    },
+    {
+      "source": "Financial Reporting",
+      "relation": "CONSTRAINED_BY",
+      "target": "SOX Financial Controls",
+      "criticality": "critical"
+    },
+    {
+      "source": "Payment Gateway Adapter",
+      "relation": "CONSTRAINED_BY",
+      "target": "PCI DSS",
+      "criticality": "critical"
+    },
+    {
+      "source": "E-commerce Storefront",
+      "relation": "CONSTRAINED_BY",
+      "target": "PCI DSS",
+      "criticality": "critical"
+    },
+    {
+      "source": "Customer Master Database",
+      "relation": "CONSTRAINED_BY",
+      "target": "GDPR",
+      "criticality": "critical"
+    },
+    {
+      "source": "CRM Platform",
+      "relation": "CONSTRAINED_BY",
+      "target": "GDPR"
+    },
+    {
+      "source": "Tax Calculation Service",
+      "relation": "CONSTRAINED_BY",
+      "target": "Sales Tax Compliance"
+    },
+    {
+      "source": "Sales Tax Filing",
+      "relation": "CONSTRAINED_BY",
+      "target": "Sales Tax Compliance",
+      "criticality": "high"
+    },
+    {
+      "source": "Billing Database",
+      "relation": "GOVERNED_BY",
+      "target": "Financial Records Retention Policy"
+    },
+    {
+      "source": "General Ledger",
+      "relation": "GOVERNED_BY",
+      "target": "Financial Records Retention Policy"
+    },
+    {
+      "source": "Document Archive",
+      "relation": "GOVERNED_BY",
+      "target": "Finance Data Archiving Standard"
+    },
+    {
+      "source": "Billing Database",
+      "relation": "GOVERNED_BY",
+      "target": "Finance Data Archiving Standard"
+    },
+    {
+      "source": "Customer Refunds",
+      "relation": "GOVERNED_BY",
+      "target": "Refund Approval Policy"
+    },
+    {
+      "source": "Refund Service",
+      "relation": "GOVERNED_BY",
+      "target": "Refund Approval Policy"
+    },
+    {
+      "source": "Identity Provider",
+      "relation": "GOVERNED_BY",
+      "target": "Access Control Policy"
+    },
+    {
+      "source": "Customer Master Database",
+      "relation": "GOVERNED_BY",
+      "target": "Customer Data Privacy Policy"
+    },
+    {
+      "source": "Payment Gateway Adapter",
+      "relation": "GOVERNED_BY",
+      "target": "Payment Card Handling Policy"
+    },
+    {
+      "source": "Engineering",
+      "relation": "GOVERNED_BY",
+      "target": "Change Management Policy"
+    },
+    {
+      "source": "Payment Card Handling Policy",
+      "relation": "CONSTRAINED_BY",
+      "target": "PCI DSS"
+    },
+    {
+      "source": "Customer Data Privacy Policy",
+      "relation": "CONSTRAINED_BY",
+      "target": "GDPR"
+    },
+    {
+      "source": "Financial Records Retention Policy",
+      "relation": "CONSTRAINED_BY",
+      "target": "SOX Financial Controls"
+    },
+    {
+      "source": "Payment Gateway Adapter",
+      "relation": "CONSTRAINED_BY",
+      "target": "Paylance Payment Services Agreement",
+      "criticality": "critical"
+    },
+    {
+      "source": "Invoicing",
+      "relation": "CONSTRAINED_BY",
+      "target": "Enterprise Customer Billing SLA",
+      "criticality": "critical"
+    },
+    {
+      "source": "Invoice Generator",
+      "relation": "CONSTRAINED_BY",
+      "target": "Enterprise Customer Billing SLA"
+    },
+    {
+      "source": "Tax Calculation Service",
+      "relation": "CONSTRAINED_BY",
+      "target": "Taxonomy Tax Cloud Subscription"
+    },
+    {
+      "source": "Shipping Integration Hub",
+      "relation": "CONSTRAINED_BY",
+      "target": "Parcelwise Carrier Agreement"
+    },
+    {
+      "source": "Payroll System",
+      "relation": "CONSTRAINED_BY",
+      "target": "Paystream Payroll Services Agreement"
+    },
+    {
+      "source": "Paylance Payments",
+      "relation": "GOVERNED_BY",
+      "target": "Vendor Risk Policy"
+    },
+    {
+      "source": "Taxonomy Tax Cloud",
+      "relation": "GOVERNED_BY",
+      "target": "Vendor Risk Policy"
+    },
+    {
+      "source": "Legacy Billing System",
+      "relation": "REQUIRES_APPROVAL_FROM",
+      "target": "Change Advisory Board"
+    },
+    {
+      "source": "Billing API",
+      "relation": "REQUIRES_APPROVAL_FROM",
+      "target": "Change Advisory Board"
+    },
+    {
+      "source": "General Ledger",
+      "relation": "REQUIRES_APPROVAL_FROM",
+      "target": "Internal Audit"
+    },
+    {
+      "source": "Customer Refunds",
+      "relation": "REQUIRES_APPROVAL_FROM",
+      "target": "Accounts Receivable"
+    },
+    {
+      "source": "Payment Gateway Adapter",
+      "relation": "REQUIRES_APPROVAL_FROM",
+      "target": "Change Advisory Board"
+    },
+    {
+      "source": "Revenue Recognition Engine",
+      "relation": "REQUIRES_APPROVAL_FROM",
+      "target": "Internal Audit"
+    },
+    {
+      "source": "Customer Master Database",
+      "relation": "REQUIRES_APPROVAL_FROM",
+      "target": "Privacy Office"
+    },
+    {
+      "source": "Identity Provider",
+      "relation": "REQUIRES_APPROVAL_FROM",
+      "target": "Change Advisory Board"
+    }
+  ]
+}

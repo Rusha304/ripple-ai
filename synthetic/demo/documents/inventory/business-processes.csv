@@ -1,0 +1,22 @@
+name,type,criticality,owner,customer_facing,revenue_per_day_usd,record_source
+Invoicing,process,critical,Accounts Receivable,yes,410000,SYNTHETIC
+Payment Collection,process,critical,Accounts Receivable,yes,395000,SYNTHETIC
+Customer Refunds,financial_operation,high,Accounts Receivable,yes,,SYNTHETIC
+Month-End Close,process,critical,Financial Reporting Team,,,SYNTHETIC
+Revenue Recognition,financial_operation,critical,Financial Reporting Team,,,SYNTHETIC
+Financial Reporting,process,critical,Financial Reporting Team,,,SYNTHETIC
+Order Fulfilment,process,critical,Fulfilment Operations,yes,180000,SYNTHETIC
+Customer Onboarding,process,high,Revenue Operations,yes,,SYNTHETIC
+Subscription Renewal,process,high,Revenue Operations,yes,60000,SYNTHETIC
+Dunning and Collections,financial_operation,high,Accounts Receivable,,,SYNTHETIC
+Sales Tax Filing,financial_operation,high,Tax Team,,,SYNTHETIC
+Payroll Run,financial_operation,critical,People Systems Team,,,SYNTHETIC
+Employee Onboarding,process,medium,People Systems Team,,,SYNTHETIC
+Support Case Resolution,process,high,Support Operations,yes,,SYNTHETIC
+Campaign Execution,process,medium,Marketing Operations,,,SYNTHETIC
+Returns Processing,process,high,Fulfilment Operations,yes,,SYNTHETIC
+Inventory Replenishment,process,high,Fulfilment Operations,,,SYNTHETIC
+Sales Pipeline Management,process,medium,Revenue Operations,,,SYNTHETIC
+Vendor Payments,financial_operation,medium,Accounts Receivable,,,SYNTHETIC
+Quarterly SOX Audit,process,high,Internal Audit,,,SYNTHETIC
+Chargeback Handling,financial_operation,medium,Payments Engineering,,,SYNTHETIC

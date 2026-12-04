@@ -1,0 +1,132 @@
+{
+  "_note": "SYNTHETIC DATA - fictional company generated for the Ripple demo. Not real.",
+  "title": "Kestrel Ridge Retail - billing integration map",
+  "relationships": [
+    {
+      "source": "Billing API",
+      "relation": "DEPENDS_ON",
+      "target": "Legacy Billing System",
+      "strength": 1.0,
+      "criticality": "critical"
+    },
+    {
+      "source": "Legacy Billing System",
+      "relation": "WRITES_TO",
+      "target": "Billing Database",
+      "strength": 1.0,
+      "criticality": "critical"
+    },
+    {
+      "source": "Billing API",
+      "relation": "READS_FROM",
+      "target": "Billing Database",
+      "strength": 0.9,
+      "criticality": "critical"
+    },
+    {
+      "source": "Invoice Generator",
+      "relation": "READS_FROM",
+      "target": "Legacy Billing System",
+      "strength": 0.9,
+      "criticality": "critical"
+    },
+    {
+      "source": "Invoice Generator",
+      "relation": "USES",
+      "target": "Tax Calculation Service",
+      "strength": 0.8,
+      "criticality": "high"
+    },
+    {
+      "source": "Invoice Generator",
+      "relation": "WRITES_TO",
+      "target": "Document Archive",
+      "strength": 0.6
+    },
+    {
+      "source": "Subscription Service",
+      "relation": "DEPENDS_ON",
+      "target": "Billing API",
+      "strength": 0.9,
+      "criticality": "high"
+    },
+    {
+      "source": "Subscription Service",
+      "relation": "USES",
+      "target": "Pricing Engine",
+      "strength": 0.7
+    },
+    {
+      "source": "Dunning Service",
+      "relation": "READS_FROM",
+      "target": "Billing Database",
+      "strength": 0.8
+    },
+    {
+      "source": "Refund Service",
+      "relation": "DEPENDS_ON",
+      "target": "Billing API",
+      "strength": 0.9,
+      "criticality": "high"
+    },
+    {
+      "source": "Refund Service",
+      "relation": "DEPENDS_ON",
+      "target": "Payment Gateway Adapter",
+      "strength": 1.0,
+      "criticality": "high"
+    },
+    {
+      "source": "Refund Service",
+      "relation": "USES",
+      "target": "Fraud Screening Service",
+      "strength": 0.5
+    },
+    {
+      "source": "Payment Gateway Adapter",
+      "relation": "DEPENDS_ON",
+      "target": "Paylance Payments",
+      "strength": 1.0,
+      "criticality": "critical"
+    },
+    {
+      "source": "Payment Gateway Adapter",
+      "relation": "WRITES_TO",
+      "target": "Billing Database",
+      "strength": 0.7
+    },
+    {
+      "source": "Customer Portal",
+      "relation": "USES",
+      "target": "Billing API",
+      "strength": 0.8,
+      "criticality": "high"
+    },
+    {
+      "source": "Customer Portal",
+      "relation": "USES",
+      "target": "Subscription Service",
+      "strength": 0.7
+    },
+    {
+      "source": "Legacy Billing System",
+      "relation": "INTEGRATES_WITH",
+      "target": "General Ledger",
+      "strength": 0.8,
+      "criticality": "critical"
+    },
+    {
+      "source": "Legacy Billing System",
+      "relation": "READS_FROM",
+      "target": "Customer Master Database",
+      "strength": 0.9,
+      "criticality": "high"
+    },
+    {
+      "source": "Chargeback Manager",
+      "relation": "USES",
+      "target": "Payment Gateway Adapter",
+      "strength": 0.6
+    }
+  ]
+}

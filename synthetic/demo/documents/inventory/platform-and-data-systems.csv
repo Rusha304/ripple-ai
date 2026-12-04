@@ -1,0 +1,10 @@
+name,type,criticality,redundancy,owner,aliases,customer_facing,data_classification,record_source
+Finance ETL Pipeline,data_pipeline,high,none,Data Platform Team,,,,SYNTHETIC
+Financial Reporting Warehouse,database,high,partial,Data Platform Team,,,financial,SYNTHETIC
+Customer Master Database,database,critical,full,Data Platform Team,,,pii,SYNTHETIC
+Identity Provider,system,critical,none,Infrastructure Team,SSO,,,SYNTHETIC
+Message Bus,system,critical,unknown,Infrastructure Team,Event Bus,,,SYNTHETIC
+Email Notification Service,system,medium,full,Infrastructure Team,,,,SYNTHETIC
+Audit Logging Service,system,medium,partial,Infrastructure Team,,,,SYNTHETIC
+Document Archive,database,medium,full,Infrastructure Team,,,financial,SYNTHETIC
+Data Lake,database,medium,full,Data Platform Team,,,confidential,SYNTHETIC

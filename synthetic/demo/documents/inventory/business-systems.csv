@@ -1,0 +1,8 @@
+name,type,criticality,redundancy,owner,aliases,customer_facing,data_classification,record_source
+CRM Platform,system,high,full,Revenue Operations,,,pii,SYNTHETIC
+Customer Analytics Platform,application,medium,unknown,Marketing Operations,,,,SYNTHETIC
+Marketing Automation Platform,application,medium,full,Marketing Operations,,,,SYNTHETIC
+Support Ticketing System,application,high,full,Support Operations,,yes,,SYNTHETIC
+Knowledge Base,application,low,full,Support Operations,,yes,,SYNTHETIC
+HR Information System,system,high,full,People Systems Team,HRIS,,pii,SYNTHETIC
+Payroll System,system,critical,partial,People Systems Team,,,pii,SYNTHETIC

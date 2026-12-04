@@ -1,0 +1,11 @@
+name,type,criticality,redundancy,owner,aliases,customer_facing,data_classification,record_source
+Legacy Billing System,system,critical,none,Billing Platform Team,BillTrack,no,,SYNTHETIC
+Billing API,api,critical,none,Billing Platform Team,,no,,SYNTHETIC
+Billing Database,database,critical,partial,Billing Platform Team,Billing DB,no,financial,SYNTHETIC
+Invoice Generator,application,high,unknown,Billing Platform Team,,no,,SYNTHETIC
+Subscription Service,api,high,partial,Billing Platform Team,,no,,SYNTHETIC
+Dunning Service,application,medium,unknown,Billing Platform Team,,,,SYNTHETIC
+Payment Gateway Adapter,api,critical,partial,Payments Engineering,,no,pci,SYNTHETIC
+Refund Service,api,high,unknown,Payments Engineering,,no,,SYNTHETIC
+Fraud Screening Service,api,high,partial,Payments Engineering,,,,SYNTHETIC
+Chargeback Manager,application,medium,unknown,Payments Engineering,,,,SYNTHETIC

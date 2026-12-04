@@ -1,0 +1,11 @@
+Chargeback backlog review (August)
+
+SYNTHETIC DATA - fictional company generated for the Ripple demo. Not real.
+
+Findings
+
+The Chargeback Manager reads dispute details from the Legacy Billing System through a nightly file drop.
+
+Chargeback Handling depends on the Chargeback Manager.
+
+The team also found that the Fraud Rules Engine flags disputed orders, but nobody has registered it.

@@ -1,0 +1,11 @@
+Incident review: Identity Provider outage (June)
+
+SYNTHETIC DATA - fictional company generated for the Ripple demo. Not real.
+
+What happened
+
+The Identity Provider was down for two hours after a certificate expired.
+
+The General Ledger, the Payroll System and the Customer Portal all depend on the Identity Provider for sign-in.
+
+There is no secondary identity provider and no documented failover.

@@ -1,0 +1,2 @@
+name,type,criticality,owner,record_source
+Billing Api Gateway,api,high,Billing Platform Team,SYNTHETIC

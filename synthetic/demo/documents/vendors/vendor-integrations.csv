@@ -1,0 +1,3 @@
+source,relation,target,strength,criticality,record_source
+Tax Calculation Service,DEPENDS_ON,Taxonomy Tax Cloud,1.0,high,SYNTHETIC
+Payroll System,DEPENDS_ON,Paystream Payroll Services,1.0,critical,SYNTHETIC

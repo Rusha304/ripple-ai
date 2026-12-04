@@ -1,0 +1,17 @@
+Postmortem: Billing API outage (March)
+
+SYNTHETIC DATA - fictional company generated for the Ripple demo. Not real.
+
+Summary
+
+On 14 March the Billing API was unavailable for 47 minutes.
+
+Support agents could not open invoices because the Support Ticketing System pulls invoice PDFs from the Billing API.
+
+This dependency was not in the integration map.
+
+Impact
+
+Support Case Resolution depends on the Support Ticketing System, so open cases stalled.
+
+Payment Collection was also affected because it relies on the Billing API.

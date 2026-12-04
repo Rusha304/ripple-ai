@@ -1,0 +1,11 @@
+Operations sync minutes (September)
+
+SYNTHETIC DATA - fictional company generated for the Ripple demo. Not real.
+
+Notes
+
+The Knowledge Base no longer depends on the CRM Platform; the sync was switched off in July.
+
+Order Fulfilment uses the Shipping Integration Hub for every parcel.
+
+Nobody was sure whether the Marketing Automation Platform still reads from the Message Bus.

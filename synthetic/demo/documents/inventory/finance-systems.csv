@@ -1,0 +1,7 @@
+name,type,criticality,redundancy,owner,aliases,customer_facing,data_classification,record_source
+General Ledger,system,critical,partial,Financial Reporting Team,ERP Ledger,,financial,SYNTHETIC
+Revenue Recognition Engine,application,high,unknown,Financial Reporting Team,,,financial,SYNTHETIC
+Tax Calculation Service,api,high,unknown,Tax Team,,,,SYNTHETIC
+Expense Management App,application,medium,full,Financial Reporting Team,,,,SYNTHETIC
+Collections Workbench,application,,unknown,Accounts Receivable,,,,SYNTHETIC
+Accounts Receivable Ledger,database,high,partial,Accounts Receivable,,,financial,SYNTHETIC

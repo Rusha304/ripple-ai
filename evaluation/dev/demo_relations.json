@@ -1,0 +1,2364 @@
+{
+  "_note": "Development ground truth derived from the synthetic spec: what each document states. Used to tune and regression-test extraction. Not a held-out set.",
+  "documents": {
+    "inventory/departments-and-teams.csv": {
+      "relations": [
+        [
+          "Billing Platform Team",
+          "OWNED_BY",
+          "Engineering"
+        ],
+        [
+          "Payments Engineering",
+          "OWNED_BY",
+          "Engineering"
+        ],
+        [
+          "Data Platform Team",
+          "OWNED_BY",
+          "Engineering"
+        ],
+        [
+          "Infrastructure Team",
+          "OWNED_BY",
+          "Engineering"
+        ],
+        [
+          "Commerce Engineering",
+          "OWNED_BY",
+          "Engineering"
+        ],
+        [
+          "Change Advisory Board",
+          "OWNED_BY",
+          "Engineering"
+        ],
+        [
+          "Accounts Receivable",
+          "OWNED_BY",
+          "Finance"
+        ],
+        [
+          "Financial Reporting Team",
+          "OWNED_BY",
+          "Finance"
+        ],
+        [
+          "Tax Team",
+          "OWNED_BY",
+          "Finance"
+        ],
+        [
+          "Revenue Operations",
+          "OWNED_BY",
+          "Sales"
+        ],
+        [
+          "Marketing Operations",
+          "OWNED_BY",
+          "Marketing"
+        ],
+        [
+          "Fulfilment Operations",
+          "OWNED_BY",
+          "Operations"
+        ],
+        [
+          "Privacy Office",
+          "OWNED_BY",
+          "Compliance"
+        ],
+        [
+          "Internal Audit",
+          "OWNED_BY",
+          "Compliance"
+        ],
+        [
+          "People Systems Team",
+          "OWNED_BY",
+          "Human Resources"
+        ],
+        [
+          "Support Operations",
+          "OWNED_BY",
+          "Customer Support"
+        ]
+      ]
+    },
+    "inventory/billing-and-payments-systems.csv": {
+      "relations": [
+        [
+          "Legacy Billing System",
+          "OWNED_BY",
+          "Billing Platform Team"
+        ],
+        [
+          "Billing API",
+          "OWNED_BY",
+          "Billing Platform Team"
+        ],
+        [
+          "Billing Database",
+          "OWNED_BY",
+          "Billing Platform Team"
+        ],
+        [
+          "Invoice Generator",
+          "OWNED_BY",
+          "Billing Platform Team"
+        ],
+        [
+          "Subscription Service",
+          "OWNED_BY",
+          "Billing Platform Team"
+        ],
+        [
+          "Dunning Service",
+          "OWNED_BY",
+          "Billing Platform Team"
+        ],
+        [
+          "Payment Gateway Adapter",
+          "OWNED_BY",
+          "Payments Engineering"
+        ],
+        [
+          "Refund Service",
+          "OWNED_BY",
+          "Payments Engineering"
+        ],
+        [
+          "Fraud Screening Service",
+          "OWNED_BY",
+          "Payments Engineering"
+        ],
+        [
+          "Chargeback Manager",
+          "OWNED_BY",
+          "Payments Engineering"
+        ]
+      ]
+    },
+    "inventory/finance-systems.csv": {
+      "relations": [
+        [
+          "General Ledger",
+          "OWNED_BY",
+          "Financial Reporting Team"
+        ],
+        [
+          "Revenue Recognition Engine",
+          "OWNED_BY",
+          "Financial Reporting Team"
+        ],
+        [
+          "Tax Calculation Service",
+          "OWNED_BY",
+          "Tax Team"
+        ],
+        [
+          "Expense Management App",
+          "OWNED_BY",
+          "Financial Reporting Team"
+        ],
+        [
+          "Collections Workbench",
+          "OWNED_BY",
+          "Accounts Receivable"
+        ],
+        [
+          "Accounts Receivable Ledger",
+          "OWNED_BY",
+          "Accounts Receivable"
+        ]
+      ]
+    },
+    "inventory/commerce-systems.csv": {
+      "relations": [
+        [
+          "Order Management System",
+          "OWNED_BY",
+          "Commerce Engineering"
+        ],
+        [
+          "E-commerce Storefront",
+          "OWNED_BY",
+          "Commerce Engineering"
+        ],
+        [
+          "Customer Portal",
+          "OWNED_BY",
+          "Commerce Engineering"
+        ],
+        [
+          "Product Catalog Service",
+          "OWNED_BY",
+          "Commerce Engineering"
+        ],
+        [
+          "Pricing Engine",
+          "OWNED_BY",
+          "Commerce Engineering"
+        ],
+        [
+          "Returns Portal",
+          "OWNED_BY",
+          "Commerce Engineering"
+        ],
+        [
+          "Inventory Management System",
+          "OWNED_BY",
+          "Fulfilment Operations"
+        ],
+        [
+          "Warehouse Management System",
+          "OWNED_BY",
+          "Fulfilment Operations"
+        ],
+        [
+          "Shipping Integration Hub",
+          "OWNED_BY",
+          "Fulfilment Operations"
+        ]
+      ]
+    },
+    "inventory/platform-and-data-systems.csv": {
+      "relations": [
+        [
+          "Finance ETL Pipeline",
+          "OWNED_BY",
+          "Data Platform Team"
+        ],
+        [
+          "Financial Reporting Warehouse",
+          "OWNED_BY",
+          "Data Platform Team"
+        ],
+        [
+          "Customer Master Database",
+          "OWNED_BY",
+          "Data Platform Team"
+        ],
+        [
+          "Identity Provider",
+          "OWNED_BY",
+          "Infrastructure Team"
+        ],
+        [
+          "Message Bus",
+          "OWNED_BY",
+          "Infrastructure Team"
+        ],
+        [
+          "Email Notification Service",
+          "OWNED_BY",
+          "Infrastructure Team"
+        ],
+        [
+          "Audit Logging Service",
+          "OWNED_BY",
+          "Infrastructure Team"
+        ],
+        [
+          "Document Archive",
+          "OWNED_BY",
+          "Infrastructure Team"
+        ],
+        [
+          "Data Lake",
+          "OWNED_BY",
+          "Data Platform Team"
+        ]
+      ]
+    },
+    "inventory/business-systems.csv": {
+      "relations": [
+        [
+          "CRM Platform",
+          "OWNED_BY",
+          "Revenue Operations"
+        ],
+        [
+          "Customer Analytics Platform",
+          "OWNED_BY",
+          "Marketing Operations"
+        ],
+        [
+          "Marketing Automation Platform",
+          "OWNED_BY",
+          "Marketing Operations"
+        ],
+        [
+          "Support Ticketing System",
+          "OWNED_BY",
+          "Support Operations"
+        ],
+        [
+          "Knowledge Base",
+          "OWNED_BY",
+          "Support Operations"
+        ],
+        [
+          "HR Information System",
+          "OWNED_BY",
+          "People Systems Team"
+        ],
+        [
+          "Payroll System",
+          "OWNED_BY",
+          "People Systems Team"
+        ]
+      ]
+    },
+    "vendors/vendor-register.csv": {
+      "relations": [
+        [
+          "Paylance Payments",
+          "OWNED_BY",
+          "Payments Engineering"
+        ],
+        [
+          "Taxonomy Tax Cloud",
+          "OWNED_BY",
+          "Tax Team"
+        ],
+        [
+          "Parcelwise Freight",
+          "OWNED_BY",
+          "Fulfilment Operations"
+        ],
+        [
+          "Paystream Payroll Services",
+          "OWNED_BY",
+          "People Systems Team"
+        ]
+      ]
+    },
+    "inventory/business-processes.csv": {
+      "relations": [
+        [
+          "Invoicing",
+          "OWNED_BY",
+          "Accounts Receivable"
+        ],
+        [
+          "Payment Collection",
+          "OWNED_BY",
+          "Accounts Receivable"
+        ],
+        [
+          "Customer Refunds",
+          "OWNED_BY",
+          "Accounts Receivable"
+        ],
+        [
+          "Month-End Close",
+          "OWNED_BY",
+          "Financial Reporting Team"
+        ],
+        [
+          "Revenue Recognition",
+          "OWNED_BY",
+          "Financial Reporting Team"
+        ],
+        [
+          "Financial Reporting",
+          "OWNED_BY",
+          "Financial Reporting Team"
+        ],
+        [
+          "Order Fulfilment",
+          "OWNED_BY",
+          "Fulfilment Operations"
+        ],
+        [
+          "Customer Onboarding",
+          "OWNED_BY",
+          "Revenue Operations"
+        ],
+        [
+          "Subscription Renewal",
+          "OWNED_BY",
+          "Revenue Operations"
+        ],
+        [
+          "Dunning and Collections",
+          "OWNED_BY",
+          "Accounts Receivable"
+        ],
+        [
+          "Sales Tax Filing",
+          "OWNED_BY",
+          "Tax Team"
+        ],
+        [
+          "Payroll Run",
+          "OWNED_BY",
+          "People Systems Team"
+        ],
+        [
+          "Employee Onboarding",
+          "OWNED_BY",
+          "People Systems Team"
+        ],
+        [
+          "Support Case Resolution",
+          "OWNED_BY",
+          "Support Operations"
+        ],
+        [
+          "Campaign Execution",
+          "OWNED_BY",
+          "Marketing Operations"
+        ],
+        [
+          "Returns Processing",
+          "OWNED_BY",
+          "Fulfilment Operations"
+        ],
+        [
+          "Inventory Replenishment",
+          "OWNED_BY",
+          "Fulfilment Operations"
+        ],
+        [
+          "Sales Pipeline Management",
+          "OWNED_BY",
+          "Revenue Operations"
+        ],
+        [
+          "Vendor Payments",
+          "OWNED_BY",
+          "Accounts Receivable"
+        ],
+        [
+          "Quarterly SOX Audit",
+          "OWNED_BY",
+          "Internal Audit"
+        ],
+        [
+          "Chargeback Handling",
+          "OWNED_BY",
+          "Payments Engineering"
+        ]
+      ]
+    },
+    "integrations/billing-integration-map.json": {
+      "relations": [
+        [
+          "Billing API",
+          "DEPENDS_ON",
+          "Legacy Billing System"
+        ],
+        [
+          "Legacy Billing System",
+          "WRITES_TO",
+          "Billing Database"
+        ],
+        [
+          "Billing API",
+          "READS_FROM",
+          "Billing Database"
+        ],
+        [
+          "Invoice Generator",
+          "READS_FROM",
+          "Legacy Billing System"
+        ],
+        [
+          "Invoice Generator",
+          "USES",
+          "Tax Calculation Service"
+        ],
+        [
+          "Invoice Generator",
+          "WRITES_TO",
+          "Document Archive"
+        ],
+        [
+          "Subscription Service",
+          "DEPENDS_ON",
+          "Billing API"
+        ],
+        [
+          "Subscription Service",
+          "USES",
+          "Pricing Engine"
+        ],
+        [
+          "Dunning Service",
+          "READS_FROM",
+          "Billing Database"
+        ],
+        [
+          "Refund Service",
+          "DEPENDS_ON",
+          "Billing API"
+        ],
+        [
+          "Refund Service",
+          "DEPENDS_ON",
+          "Payment Gateway Adapter"
+        ],
+        [
+          "Refund Service",
+          "USES",
+          "Fraud Screening Service"
+        ],
+        [
+          "Payment Gateway Adapter",
+          "DEPENDS_ON",
+          "Paylance Payments"
+        ],
+        [
+          "Payment Gateway Adapter",
+          "WRITES_TO",
+          "Billing Database"
+        ],
+        [
+          "Customer Portal",
+          "USES",
+          "Billing API"
+        ],
+        [
+          "Customer Portal",
+          "USES",
+          "Subscription Service"
+        ],
+        [
+          "Legacy Billing System",
+          "INTEGRATES_WITH",
+          "General Ledger"
+        ],
+        [
+          "Legacy Billing System",
+          "READS_FROM",
+          "Customer Master Database"
+        ],
+        [
+          "Chargeback Manager",
+          "USES",
+          "Payment Gateway Adapter"
+        ]
+      ]
+    },
+    "integrations/finance-data-flows.csv": {
+      "relations": [
+        [
+          "Finance ETL Pipeline",
+          "READS_FROM",
+          "Billing Database"
+        ],
+        [
+          "Finance ETL Pipeline",
+          "WRITES_TO",
+          "Financial Reporting Warehouse"
+        ],
+        [
+          "Finance ETL Pipeline",
+          "READS_FROM",
+          "General Ledger"
+        ],
+        [
+          "Revenue Recognition Engine",
+          "READS_FROM",
+          "Billing Database"
+        ],
+        [
+          "Revenue Recognition Engine",
+          "WRITES_TO",
+          "General Ledger"
+        ],
+        [
+          "Expense Management App",
+          "WRITES_TO",
+          "General Ledger"
+        ],
+        [
+          "Payroll System",
+          "WRITES_TO",
+          "General Ledger"
+        ],
+        [
+          "Collections Workbench",
+          "READS_FROM",
+          "Accounts Receivable Ledger"
+        ],
+        [
+          "Legacy Billing System",
+          "WRITES_TO",
+          "Accounts Receivable Ledger"
+        ],
+        [
+          "Data Lake",
+          "READS_FROM",
+          "Financial Reporting Warehouse"
+        ],
+        [
+          "Data Lake",
+          "READS_FROM",
+          "Customer Master Database"
+        ]
+      ]
+    },
+    "integrations/commerce-integration-map.json": {
+      "relations": [
+        [
+          "E-commerce Storefront",
+          "DEPENDS_ON",
+          "Order Management System"
+        ],
+        [
+          "E-commerce Storefront",
+          "USES",
+          "Product Catalog Service"
+        ],
+        [
+          "E-commerce Storefront",
+          "USES",
+          "Pricing Engine"
+        ],
+        [
+          "E-commerce Storefront",
+          "DEPENDS_ON",
+          "Payment Gateway Adapter"
+        ],
+        [
+          "E-commerce Storefront",
+          "USES",
+          "Fraud Screening Service"
+        ],
+        [
+          "Order Management System",
+          "DEPENDS_ON",
+          "Inventory Management System"
+        ],
+        [
+          "Order Management System",
+          "WRITES_TO",
+          "Billing API"
+        ],
+        [
+          "Order Management System",
+          "READS_FROM",
+          "Customer Master Database"
+        ],
+        [
+          "Order Management System",
+          "USES",
+          "Tax Calculation Service"
+        ],
+        [
+          "Pricing Engine",
+          "READS_FROM",
+          "Product Catalog Service"
+        ],
+        [
+          "Inventory Management System",
+          "INTEGRATES_WITH",
+          "Warehouse Management System"
+        ],
+        [
+          "Warehouse Management System",
+          "DEPENDS_ON",
+          "Shipping Integration Hub"
+        ],
+        [
+          "Shipping Integration Hub",
+          "DEPENDS_ON",
+          "Parcelwise Freight"
+        ],
+        [
+          "Returns Portal",
+          "USES",
+          "Order Management System"
+        ],
+        [
+          "Returns Portal",
+          "USES",
+          "Refund Service"
+        ],
+        [
+          "Customer Portal",
+          "USES",
+          "Order Management System"
+        ],
+        [
+          "Customer Portal",
+          "READS_FROM",
+          "Customer Master Database"
+        ]
+      ]
+    },
+    "vendors/vendor-integrations.csv": {
+      "relations": [
+        [
+          "Tax Calculation Service",
+          "DEPENDS_ON",
+          "Taxonomy Tax Cloud"
+        ],
+        [
+          "Payroll System",
+          "DEPENDS_ON",
+          "Paystream Payroll Services"
+        ]
+      ]
+    },
+    "integrations/platform-dependencies.csv": {
+      "relations": [
+        [
+          "E-commerce Storefront",
+          "DEPENDS_ON",
+          "Identity Provider"
+        ],
+        [
+          "Customer Portal",
+          "DEPENDS_ON",
+          "Identity Provider"
+        ],
+        [
+          "Billing API",
+          "DEPENDS_ON",
+          "Identity Provider"
+        ],
+        [
+          "Support Ticketing System",
+          "DEPENDS_ON",
+          "Identity Provider"
+        ],
+        [
+          "CRM Platform",
+          "DEPENDS_ON",
+          "Identity Provider"
+        ],
+        [
+          "HR Information System",
+          "DEPENDS_ON",
+          "Identity Provider"
+        ],
+        [
+          "Payroll System",
+          "DEPENDS_ON",
+          "Identity Provider"
+        ],
+        [
+          "General Ledger",
+          "DEPENDS_ON",
+          "Identity Provider"
+        ],
+        [
+          "Collections Workbench",
+          "DEPENDS_ON",
+          "Identity Provider"
+        ],
+        [
+          "Expense Management App",
+          "DEPENDS_ON",
+          "Identity Provider"
+        ],
+        [
+          "Order Management System",
+          "WRITES_TO",
+          "Message Bus"
+        ],
+        [
+          "Inventory Management System",
+          "READS_FROM",
+          "Message Bus"
+        ],
+        [
+          "Legacy Billing System",
+          "WRITES_TO",
+          "Message Bus"
+        ],
+        [
+          "Shipping Integration Hub",
+          "READS_FROM",
+          "Message Bus"
+        ],
+        [
+          "Marketing Automation Platform",
+          "READS_FROM",
+          "Message Bus"
+        ],
+        [
+          "Email Notification Service",
+          "READS_FROM",
+          "Message Bus"
+        ],
+        [
+          "Customer Analytics Platform",
+          "READS_FROM",
+          "Data Lake"
+        ],
+        [
+          "Marketing Automation Platform",
+          "USES",
+          "CRM Platform"
+        ],
+        [
+          "Marketing Automation Platform",
+          "USES",
+          "Email Notification Service"
+        ],
+        [
+          "CRM Platform",
+          "READS_FROM",
+          "Customer Master Database"
+        ],
+        [
+          "Support Ticketing System",
+          "READS_FROM",
+          "CRM Platform"
+        ],
+        [
+          "Support Ticketing System",
+          "USES",
+          "Knowledge Base"
+        ],
+        [
+          "Knowledge Base",
+          "DEPENDS_ON",
+          "CRM Platform"
+        ],
+        [
+          "HR Information System",
+          "INTEGRATES_WITH",
+          "Payroll System"
+        ],
+        [
+          "Audit Logging Service",
+          "WRITES_TO",
+          "Data Lake"
+        ]
+      ]
+    },
+    "integrations/process-system-map.csv": {
+      "relations": [
+        [
+          "Invoicing",
+          "DEPENDS_ON",
+          "Invoice Generator"
+        ],
+        [
+          "Invoicing",
+          "DEPENDS_ON",
+          "Legacy Billing System"
+        ],
+        [
+          "Invoicing",
+          "USES",
+          "Email Notification Service"
+        ],
+        [
+          "Payment Collection",
+          "DEPENDS_ON",
+          "Payment Gateway Adapter"
+        ],
+        [
+          "Payment Collection",
+          "DEPENDS_ON",
+          "Billing API"
+        ],
+        [
+          "Customer Refunds",
+          "DEPENDS_ON",
+          "Refund Service"
+        ],
+        [
+          "Month-End Close",
+          "DEPENDS_ON",
+          "General Ledger"
+        ],
+        [
+          "Month-End Close",
+          "USES",
+          "Revenue Recognition Engine"
+        ],
+        [
+          "Revenue Recognition",
+          "DEPENDS_ON",
+          "Revenue Recognition Engine"
+        ],
+        [
+          "Financial Reporting",
+          "DEPENDS_ON",
+          "Financial Reporting Warehouse"
+        ],
+        [
+          "Financial Reporting",
+          "USES",
+          "General Ledger"
+        ],
+        [
+          "Order Fulfilment",
+          "DEPENDS_ON",
+          "Order Management System"
+        ],
+        [
+          "Order Fulfilment",
+          "DEPENDS_ON",
+          "Warehouse Management System"
+        ],
+        [
+          "Order Fulfilment",
+          "USES",
+          "Shipping Integration Hub"
+        ],
+        [
+          "Customer Onboarding",
+          "USES",
+          "CRM Platform"
+        ],
+        [
+          "Customer Onboarding",
+          "USES",
+          "Customer Portal"
+        ],
+        [
+          "Subscription Renewal",
+          "DEPENDS_ON",
+          "Subscription Service"
+        ],
+        [
+          "Subscription Renewal",
+          "USES",
+          "Payment Gateway Adapter"
+        ],
+        [
+          "Dunning and Collections",
+          "DEPENDS_ON",
+          "Dunning Service"
+        ],
+        [
+          "Dunning and Collections",
+          "USES",
+          "Collections Workbench"
+        ],
+        [
+          "Sales Tax Filing",
+          "DEPENDS_ON",
+          "Tax Calculation Service"
+        ],
+        [
+          "Sales Tax Filing",
+          "USES",
+          "Financial Reporting Warehouse"
+        ],
+        [
+          "Payroll Run",
+          "DEPENDS_ON",
+          "Payroll System"
+        ],
+        [
+          "Employee Onboarding",
+          "USES",
+          "HR Information System"
+        ],
+        [
+          "Support Case Resolution",
+          "DEPENDS_ON",
+          "Support Ticketing System"
+        ],
+        [
+          "Support Case Resolution",
+          "USES",
+          "Knowledge Base"
+        ],
+        [
+          "Campaign Execution",
+          "DEPENDS_ON",
+          "Marketing Automation Platform"
+        ],
+        [
+          "Campaign Execution",
+          "USES",
+          "Customer Analytics Platform"
+        ],
+        [
+          "Returns Processing",
+          "DEPENDS_ON",
+          "Returns Portal"
+        ],
+        [
+          "Returns Processing",
+          "DEPENDS_ON",
+          "Refund Service"
+        ],
+        [
+          "Inventory Replenishment",
+          "DEPENDS_ON",
+          "Inventory Management System"
+        ],
+        [
+          "Sales Pipeline Management",
+          "DEPENDS_ON",
+          "CRM Platform"
+        ],
+        [
+          "Vendor Payments",
+          "USES",
+          "General Ledger"
+        ],
+        [
+          "Quarterly SOX Audit",
+          "USES",
+          "Audit Logging Service"
+        ],
+        [
+          "Quarterly SOX Audit",
+          "USES",
+          "Financial Reporting Warehouse"
+        ],
+        [
+          "Chargeback Handling",
+          "DEPENDS_ON",
+          "Chargeback Manager"
+        ]
+      ]
+    },
+    "governance/governance-register.json": {
+      "relations": [
+        [
+          "Legacy Billing System",
+          "CONSTRAINED_BY",
+          "SOX Financial Controls"
+        ],
+        [
+          "General Ledger",
+          "CONSTRAINED_BY",
+          "SOX Financial Controls"
+        ],
+        [
+          "Revenue Recognition Engine",
+          "CONSTRAINED_BY",
+          "SOX Financial Controls"
+        ],
+        [
+          "Financial Reporting",
+          "CONSTRAINED_BY",
+          "SOX Financial Controls"
+        ],
+        [
+          "Payment Gateway Adapter",
+          "CONSTRAINED_BY",
+          "PCI DSS"
+        ],
+        [
+          "E-commerce Storefront",
+          "CONSTRAINED_BY",
+          "PCI DSS"
+        ],
+        [
+          "Customer Master Database",
+          "CONSTRAINED_BY",
+          "GDPR"
+        ],
+        [
+          "CRM Platform",
+          "CONSTRAINED_BY",
+          "GDPR"
+        ],
+        [
+          "Tax Calculation Service",
+          "CONSTRAINED_BY",
+          "Sales Tax Compliance"
+        ],
+        [
+          "Sales Tax Filing",
+          "CONSTRAINED_BY",
+          "Sales Tax Compliance"
+        ],
+        [
+          "Billing Database",
+          "GOVERNED_BY",
+          "Financial Records Retention Policy"
+        ],
+        [
+          "General Ledger",
+          "GOVERNED_BY",
+          "Financial Records Retention Policy"
+        ],
+        [
+          "Document Archive",
+          "GOVERNED_BY",
+          "Finance Data Archiving Standard"
+        ],
+        [
+          "Billing Database",
+          "GOVERNED_BY",
+          "Finance Data Archiving Standard"
+        ],
+        [
+          "Customer Refunds",
+          "GOVERNED_BY",
+          "Refund Approval Policy"
+        ],
+        [
+          "Refund Service",
+          "GOVERNED_BY",
+          "Refund Approval Policy"
+        ],
+        [
+          "Identity Provider",
+          "GOVERNED_BY",
+          "Access Control Policy"
+        ],
+        [
+          "Customer Master Database",
+          "GOVERNED_BY",
+          "Customer Data Privacy Policy"
+        ],
+        [
+          "Payment Gateway Adapter",
+          "GOVERNED_BY",
+          "Payment Card Handling Policy"
+        ],
+        [
+          "Engineering",
+          "GOVERNED_BY",
+          "Change Management Policy"
+        ],
+        [
+          "Payment Card Handling Policy",
+          "CONSTRAINED_BY",
+          "PCI DSS"
+        ],
+        [
+          "Customer Data Privacy Policy",
+          "CONSTRAINED_BY",
+          "GDPR"
+        ],
+        [
+          "Financial Records Retention Policy",
+          "CONSTRAINED_BY",
+          "SOX Financial Controls"
+        ],
+        [
+          "Payment Gateway Adapter",
+          "CONSTRAINED_BY",
+          "Paylance Payment Services Agreement"
+        ],
+        [
+          "Invoicing",
+          "CONSTRAINED_BY",
+          "Enterprise Customer Billing SLA"
+        ],
+        [
+          "Invoice Generator",
+          "CONSTRAINED_BY",
+          "Enterprise Customer Billing SLA"
+        ],
+        [
+          "Tax Calculation Service",
+          "CONSTRAINED_BY",
+          "Taxonomy Tax Cloud Subscription"
+        ],
+        [
+          "Shipping Integration Hub",
+          "CONSTRAINED_BY",
+          "Parcelwise Carrier Agreement"
+        ],
+        [
+          "Payroll System",
+          "CONSTRAINED_BY",
+          "Paystream Payroll Services Agreement"
+        ],
+        [
+          "Paylance Payments",
+          "GOVERNED_BY",
+          "Vendor Risk Policy"
+        ],
+        [
+          "Taxonomy Tax Cloud",
+          "GOVERNED_BY",
+          "Vendor Risk Policy"
+        ],
+        [
+          "Legacy Billing System",
+          "REQUIRES_APPROVAL_FROM",
+          "Change Advisory Board"
+        ],
+        [
+          "Billing API",
+          "REQUIRES_APPROVAL_FROM",
+          "Change Advisory Board"
+        ],
+        [
+          "General Ledger",
+          "REQUIRES_APPROVAL_FROM",
+          "Internal Audit"
+        ],
+        [
+          "Customer Refunds",
+          "REQUIRES_APPROVAL_FROM",
+          "Accounts Receivable"
+        ],
+        [
+          "Payment Gateway Adapter",
+          "REQUIRES_APPROVAL_FROM",
+          "Change Advisory Board"
+        ],
+        [
+          "Revenue Recognition Engine",
+          "REQUIRES_APPROVAL_FROM",
+          "Internal Audit"
+        ],
+        [
+          "Customer Master Database",
+          "REQUIRES_APPROVAL_FROM",
+          "Privacy Office"
+        ],
+        [
+          "Identity Provider",
+          "REQUIRES_APPROVAL_FROM",
+          "Change Advisory Board"
+        ],
+        [
+          "Financial Records Retention Policy",
+          "OWNED_BY",
+          "Compliance"
+        ],
+        [
+          "Finance Data Archiving Standard",
+          "OWNED_BY",
+          "Finance"
+        ],
+        [
+          "Refund Approval Policy",
+          "OWNED_BY",
+          "Finance"
+        ],
+        [
+          "Change Management Policy",
+          "OWNED_BY",
+          "Engineering"
+        ],
+        [
+          "Access Control Policy",
+          "OWNED_BY",
+          "Compliance"
+        ],
+        [
+          "Customer Data Privacy Policy",
+          "OWNED_BY",
+          "Privacy Office"
+        ],
+        [
+          "Payment Card Handling Policy",
+          "OWNED_BY",
+          "Compliance"
+        ],
+        [
+          "Vendor Risk Policy",
+          "OWNED_BY",
+          "Compliance"
+        ],
+        [
+          "Paylance Payment Services Agreement",
+          "OWNED_BY",
+          "Payments Engineering"
+        ],
+        [
+          "Enterprise Customer Billing SLA",
+          "OWNED_BY",
+          "Accounts Receivable"
+        ],
+        [
+          "Taxonomy Tax Cloud Subscription",
+          "OWNED_BY",
+          "Tax Team"
+        ],
+        [
+          "Parcelwise Carrier Agreement",
+          "OWNED_BY",
+          "Fulfilment Operations"
+        ],
+        [
+          "Paystream Payroll Services Agreement",
+          "OWNED_BY",
+          "People Systems Team"
+        ],
+        [
+          "SOX Financial Controls",
+          "OWNED_BY",
+          "Internal Audit"
+        ],
+        [
+          "PCI DSS",
+          "OWNED_BY",
+          "Compliance"
+        ],
+        [
+          "GDPR",
+          "OWNED_BY",
+          "Privacy Office"
+        ],
+        [
+          "Sales Tax Compliance",
+          "OWNED_BY",
+          "Tax Team"
+        ]
+      ]
+    },
+    "architecture/billing-architecture-overview.md": {
+      "relations": [
+        [
+          "Billing API",
+          "DEPENDS_ON",
+          "Legacy Billing System"
+        ],
+        [
+          "Billing API",
+          "DEPENDS_ON",
+          "Subscription Service"
+        ],
+        [
+          "Subscription Service",
+          "DEPENDS_ON",
+          "Billing API"
+        ],
+        [
+          "Legacy Billing System",
+          "WRITES_TO",
+          "Audit Logging Service"
+        ],
+        [
+          "Invoice Generator",
+          "READS_FROM",
+          "Legacy Billing System"
+        ],
+        [
+          "Revenue Recognition Engine",
+          "READS_FROM",
+          "Subscription Service"
+        ]
+      ],
+      "sentences": [
+        [
+          "Billing API",
+          "DEPENDS_ON",
+          "Legacy Billing System",
+          "The Billing API depends on the Legacy Billing System for every read and write."
+        ],
+        [
+          "Billing API",
+          "DEPENDS_ON",
+          "Subscription Service",
+          "The Billing API also calls the Subscription Service to fetch plan details before pricing an invoice line."
+        ],
+        [
+          "Subscription Service",
+          "DEPENDS_ON",
+          "Billing API",
+          "Because the Subscription Service depends on the Billing API as well, the two must be released together."
+        ],
+        [
+          "Legacy Billing System",
+          "WRITES_TO",
+          "Audit Logging Service",
+          "BillTrack writes an audit trail to the Audit Logging Service for every posted charge."
+        ],
+        [
+          "Invoice Generator",
+          "READS_FROM",
+          "Legacy Billing System",
+          "The Invoice Generator reads open charges from the Legacy Billing System each night."
+        ],
+        [
+          "Revenue Recognition Engine",
+          "READS_FROM",
+          "Subscription Service",
+          "The Revenue Recognition Engine pulls subscription schedules from the Subscription Service."
+        ]
+      ],
+      "negated": [],
+      "uncertain": [],
+      "prose": true
+    },
+    "architecture/data-platform-notes.md": {
+      "relations": [
+        [
+          "Finance ETL Pipeline",
+          "READS_FROM",
+          "Billing Database"
+        ],
+        [
+          "Finance ETL Pipeline",
+          "WRITES_TO",
+          "Financial Reporting Warehouse"
+        ],
+        [
+          "Finance ETL Pipeline",
+          "READS_FROM",
+          "Message Bus"
+        ],
+        [
+          "Data Lake",
+          "OWNED_BY",
+          "Data Platform Team"
+        ]
+      ],
+      "sentences": [
+        [
+          "Finance ETL Pipeline",
+          "READS_FROM",
+          "Billing Database",
+          "The Finance ETL Pipeline reads from the Billing Database every hour."
+        ],
+        [
+          "Finance ETL Pipeline",
+          "WRITES_TO",
+          "Financial Reporting Warehouse",
+          "It loads the transformed records into the Financial Reporting Warehouse."
+        ],
+        [
+          "Finance ETL Pipeline",
+          "READS_FROM",
+          "Message Bus",
+          "The Finance ETL Pipeline subscribes to the Message Bus to learn when a billing batch has closed."
+        ],
+        [
+          "Data Lake",
+          "OWNED_BY",
+          "Data Platform Team",
+          "The Data Lake is owned by the Data Platform Team."
+        ]
+      ],
+      "negated": [],
+      "uncertain": [],
+      "prose": true
+    },
+    "runbooks/month-end-close-runbook.docx": {
+      "relations": [
+        [
+          "Month-End Close",
+          "DEPENDS_ON",
+          "Finance ETL Pipeline"
+        ],
+        [
+          "Month-End Close",
+          "DEPENDS_ON",
+          "General Ledger"
+        ],
+        [
+          "Financial Reporting",
+          "USES",
+          "Financial Reporting Warehouse"
+        ],
+        [
+          "General Ledger",
+          "REQUIRES_APPROVAL_FROM",
+          "Internal Audit"
+        ]
+      ],
+      "sentences": [
+        [
+          "Month-End Close",
+          "DEPENDS_ON",
+          "Finance ETL Pipeline",
+          "Month-End Close relies on the Finance ETL Pipeline having completed for every day of the month."
+        ],
+        [
+          "Month-End Close",
+          "DEPENDS_ON",
+          "General Ledger",
+          "The close also depends on the General Ledger being open for posting."
+        ],
+        [
+          "Financial Reporting",
+          "USES",
+          "Financial Reporting Warehouse",
+          "Financial Reporting uses the Financial Reporting Warehouse to produce the management pack."
+        ],
+        [
+          "General Ledger",
+          "REQUIRES_APPROVAL_FROM",
+          "Internal Audit",
+          "Any adjustment to the General Ledger must be approved by Internal Audit."
+        ]
+      ],
+      "negated": [],
+      "uncertain": [],
+      "prose": true
+    },
+    "runbooks/refund-handling-runbook.docx": {
+      "relations": [
+        [
+          "Customer Refunds",
+          "DEPENDS_ON",
+          "Refund Service"
+        ],
+        [
+          "Refund Service",
+          "DEPENDS_ON",
+          "Payment Gateway Adapter"
+        ],
+        [
+          "Refund Service",
+          "READS_FROM",
+          "Billing API"
+        ],
+        [
+          "Customer Refunds",
+          "REQUIRES_APPROVAL_FROM",
+          "Accounts Receivable"
+        ],
+        [
+          "Customer Refunds",
+          "GOVERNED_BY",
+          "Refund Approval Policy"
+        ],
+        [
+          "Refund Service",
+          "GOVERNED_BY",
+          "Refund Approval Policy"
+        ]
+      ],
+      "sentences": [
+        [
+          "Customer Refunds",
+          "DEPENDS_ON",
+          "Refund Service",
+          "Customer Refunds runs on the Refund Service."
+        ],
+        [
+          "Refund Service",
+          "DEPENDS_ON",
+          "Payment Gateway Adapter",
+          "The Refund Service needs the Payment Gateway Adapter to return funds to the original card."
+        ],
+        [
+          "Refund Service",
+          "READS_FROM",
+          "Billing API",
+          "Before a refund is issued the Refund Service reads the original charge from the Billing API."
+        ],
+        [
+          "Customer Refunds",
+          "REQUIRES_APPROVAL_FROM",
+          "Accounts Receivable",
+          "Refunds above 500 USD must be signed off by Accounts Receivable."
+        ],
+        [
+          "Customer Refunds",
+          "GOVERNED_BY",
+          "Refund Approval Policy",
+          "The Refund Approval Policy applies to Customer Refunds and to the Refund Service."
+        ],
+        [
+          "Refund Service",
+          "GOVERNED_BY",
+          "Refund Approval Policy",
+          "The Refund Approval Policy applies to Customer Refunds and to the Refund Service."
+        ]
+      ],
+      "negated": [],
+      "uncertain": [
+        [
+          "Returns Portal",
+          "Refund Service",
+          "It is unclear whether the Returns Portal still calls the Refund Service directly or goes through the Order Management System."
+        ]
+      ],
+      "prose": true
+    },
+    "runbooks/collections-runbook.txt": {
+      "relations": [
+        [
+          "Collections Workbench",
+          "READS_FROM",
+          "Billing Database"
+        ],
+        [
+          "Dunning and Collections",
+          "USES",
+          "Collections Workbench"
+        ],
+        [
+          "Dunning Service",
+          "USES",
+          "Email Notification Service"
+        ]
+      ],
+      "sentences": [
+        [
+          "Collections Workbench",
+          "READS_FROM",
+          "Billing Database",
+          "The Collections Workbench queries the Billing Database directly instead of going through the Billing API."
+        ],
+        [
+          "Dunning and Collections",
+          "USES",
+          "Collections Workbench",
+          "Dunning and Collections uses the Collections Workbench for every overdue account."
+        ],
+        [
+          "Dunning Service",
+          "USES",
+          "Email Notification Service",
+          "The Dunning Service sends reminder emails to the Email Notification Service."
+        ]
+      ],
+      "negated": [],
+      "uncertain": [],
+      "prose": true
+    },
+    "incidents/2026-03-billing-api-outage-postmortem.txt": {
+      "relations": [
+        [
+          "Support Ticketing System",
+          "READS_FROM",
+          "Billing API"
+        ],
+        [
+          "Support Case Resolution",
+          "DEPENDS_ON",
+          "Support Ticketing System"
+        ],
+        [
+          "Payment Collection",
+          "DEPENDS_ON",
+          "Billing API"
+        ]
+      ],
+      "sentences": [
+        [
+          "Support Ticketing System",
+          "READS_FROM",
+          "Billing API",
+          "Support agents could not open invoices because the Support Ticketing System pulls invoice PDFs from the Billing API."
+        ],
+        [
+          "Support Case Resolution",
+          "DEPENDS_ON",
+          "Support Ticketing System",
+          "Support Case Resolution depends on the Support Ticketing System, so open cases stalled."
+        ],
+        [
+          "Payment Collection",
+          "DEPENDS_ON",
+          "Billing API",
+          "Payment Collection was also affected because it relies on the Billing API."
+        ]
+      ],
+      "negated": [],
+      "uncertain": [],
+      "prose": true
+    },
+    "incidents/2026-06-sso-incident-review.txt": {
+      "relations": [
+        [
+          "General Ledger",
+          "DEPENDS_ON",
+          "Identity Provider"
+        ],
+        [
+          "Payroll System",
+          "DEPENDS_ON",
+          "Identity Provider"
+        ],
+        [
+          "Customer Portal",
+          "DEPENDS_ON",
+          "Identity Provider"
+        ]
+      ],
+      "sentences": [
+        [
+          "General Ledger",
+          "DEPENDS_ON",
+          "Identity Provider",
+          "The General Ledger, the Payroll System and the Customer Portal all depend on the Identity Provider for sign-in."
+        ],
+        [
+          "Payroll System",
+          "DEPENDS_ON",
+          "Identity Provider",
+          "The General Ledger, the Payroll System and the Customer Portal all depend on the Identity Provider for sign-in."
+        ],
+        [
+          "Customer Portal",
+          "DEPENDS_ON",
+          "Identity Provider",
+          "The General Ledger, the Payroll System and the Customer Portal all depend on the Identity Provider for sign-in."
+        ]
+      ],
+      "negated": [],
+      "uncertain": [],
+      "prose": true
+    },
+    "incidents/2026-08-chargeback-backlog.txt": {
+      "relations": [
+        [
+          "Chargeback Manager",
+          "READS_FROM",
+          "Legacy Billing System"
+        ],
+        [
+          "Chargeback Handling",
+          "DEPENDS_ON",
+          "Chargeback Manager"
+        ]
+      ],
+      "sentences": [
+        [
+          "Chargeback Manager",
+          "READS_FROM",
+          "Legacy Billing System",
+          "The Chargeback Manager reads dispute details from the Legacy Billing System through a nightly file drop."
+        ],
+        [
+          "Chargeback Handling",
+          "DEPENDS_ON",
+          "Chargeback Manager",
+          "Chargeback Handling depends on the Chargeback Manager."
+        ]
+      ],
+      "negated": [],
+      "uncertain": [],
+      "prose": true
+    },
+    "meetings/2026-09-ops-sync-minutes.txt": {
+      "relations": [
+        [
+          "Order Fulfilment",
+          "USES",
+          "Shipping Integration Hub"
+        ]
+      ],
+      "sentences": [
+        [
+          "Order Fulfilment",
+          "USES",
+          "Shipping Integration Hub",
+          "Order Fulfilment uses the Shipping Integration Hub for every parcel."
+        ]
+      ],
+      "negated": [
+        [
+          "Knowledge Base",
+          "DEPENDS_ON",
+          "CRM Platform",
+          "The Knowledge Base no longer depends on the CRM Platform; the sync was switched off in July."
+        ]
+      ],
+      "uncertain": [
+        [
+          "Marketing Automation Platform",
+          "Message Bus",
+          "Nobody was sure whether the Marketing Automation Platform still reads from the Message Bus."
+        ]
+      ],
+      "prose": true
+    },
+    "meetings/2026-10-finance-architecture-review.txt": {
+      "relations": [
+        [
+          "Inventory Management System",
+          "DEPENDS_ON",
+          "Order Management System"
+        ],
+        [
+          "Order Management System",
+          "DEPENDS_ON",
+          "Inventory Management System"
+        ],
+        [
+          "Payroll System",
+          "INTEGRATES_WITH",
+          "General Ledger"
+        ],
+        [
+          "Invoice Generator",
+          "DEPENDS_ON",
+          "Tax Calculation Service"
+        ]
+      ],
+      "sentences": [
+        [
+          "Inventory Management System",
+          "DEPENDS_ON",
+          "Order Management System",
+          "The Inventory Management System depends on the Order Management System for reservations, and the Order Management System depends on the Inventory Management System for stock checks."
+        ],
+        [
+          "Order Management System",
+          "DEPENDS_ON",
+          "Inventory Management System",
+          "The Inventory Management System depends on the Order Management System for reservations, and the Order Management System depends on the Inventory Management System for stock checks."
+        ],
+        [
+          "Payroll System",
+          "INTEGRATES_WITH",
+          "General Ledger",
+          "The Payroll System integrates with the General Ledger at each pay period."
+        ],
+        [
+          "Invoice Generator",
+          "DEPENDS_ON",
+          "Tax Calculation Service",
+          "Without the Tax Calculation Service, the Invoice Generator cannot produce a compliant invoice."
+        ]
+      ],
+      "negated": [],
+      "uncertain": [],
+      "prose": true
+    },
+    "meetings/2026-11-billing-replacement-kickoff.txt": {
+      "relations": [
+        [
+          "Legacy Billing System",
+          "REQUIRES_APPROVAL_FROM",
+          "Change Advisory Board"
+        ],
+        [
+          "Revenue Recognition",
+          "DEPENDS_ON",
+          "Revenue Recognition Engine"
+        ],
+        [
+          "Revenue Recognition Engine",
+          "CONSTRAINED_BY",
+          "SOX Financial Controls"
+        ]
+      ],
+      "sentences": [
+        [
+          "Legacy Billing System",
+          "REQUIRES_APPROVAL_FROM",
+          "Change Advisory Board",
+          "Changes to the Legacy Billing System must be approved by the Change Advisory Board."
+        ],
+        [
+          "Revenue Recognition",
+          "DEPENDS_ON",
+          "Revenue Recognition Engine",
+          "Revenue Recognition depends on the Revenue Recognition Engine, which is in scope of SOX Financial Controls."
+        ],
+        [
+          "Revenue Recognition Engine",
+          "CONSTRAINED_BY",
+          "SOX Financial Controls",
+          "Revenue Recognition depends on the Revenue Recognition Engine, which is in scope of SOX Financial Controls."
+        ]
+      ],
+      "negated": [],
+      "uncertain": [
+        [
+          "Data Lake",
+          "Billing Database",
+          "Maybe the Data Lake also reads billing data, but this was not confirmed."
+        ]
+      ],
+      "prose": true
+    },
+    "policies/financial-records-retention-policy.pdf": {
+      "relations": [
+        [
+          "Billing Database",
+          "GOVERNED_BY",
+          "Financial Records Retention Policy"
+        ],
+        [
+          "General Ledger",
+          "GOVERNED_BY",
+          "Financial Records Retention Policy"
+        ],
+        [
+          "Financial Records Retention Policy",
+          "CONSTRAINED_BY",
+          "SOX Financial Controls"
+        ],
+        [
+          "Financial Records Retention Policy",
+          "OWNED_BY",
+          "Compliance"
+        ]
+      ],
+      "sentences": [
+        [
+          "Billing Database",
+          "GOVERNED_BY",
+          "Financial Records Retention Policy",
+          "The Financial Records Retention Policy applies to the Billing Database and the General Ledger."
+        ],
+        [
+          "General Ledger",
+          "GOVERNED_BY",
+          "Financial Records Retention Policy",
+          "The Financial Records Retention Policy applies to the Billing Database and the General Ledger."
+        ],
+        [
+          "Financial Records Retention Policy",
+          "CONSTRAINED_BY",
+          "SOX Financial Controls",
+          "This policy was written to satisfy SOX Financial Controls."
+        ],
+        [
+          "Financial Records Retention Policy",
+          "OWNED_BY",
+          "Compliance",
+          "The policy is owned by Compliance and reviewed every year."
+        ]
+      ],
+      "negated": [],
+      "uncertain": [],
+      "prose": true
+    },
+    "policies/finance-data-archiving-standard.pdf": {
+      "relations": [
+        [
+          "Document Archive",
+          "GOVERNED_BY",
+          "Finance Data Archiving Standard"
+        ],
+        [
+          "Billing Database",
+          "GOVERNED_BY",
+          "Finance Data Archiving Standard"
+        ]
+      ],
+      "sentences": [
+        [
+          "Document Archive",
+          "GOVERNED_BY",
+          "Finance Data Archiving Standard",
+          "The Finance Data Archiving Standard governs the Document Archive and the Billing Database."
+        ],
+        [
+          "Billing Database",
+          "GOVERNED_BY",
+          "Finance Data Archiving Standard",
+          "The Finance Data Archiving Standard governs the Document Archive and the Billing Database."
+        ]
+      ],
+      "negated": [],
+      "uncertain": [],
+      "prose": true
+    },
+    "policies/refund-approval-policy.pdf": {
+      "relations": [
+        [
+          "Customer Refunds",
+          "GOVERNED_BY",
+          "Refund Approval Policy"
+        ],
+        [
+          "Customer Refunds",
+          "REQUIRES_APPROVAL_FROM",
+          "Accounts Receivable"
+        ]
+      ],
+      "sentences": [
+        [
+          "Customer Refunds",
+          "GOVERNED_BY",
+          "Refund Approval Policy",
+          "Customer Refunds are subject to the Refund Approval Policy."
+        ],
+        [
+          "Customer Refunds",
+          "REQUIRES_APPROVAL_FROM",
+          "Accounts Receivable",
+          "Customer Refunds must be approved by Accounts Receivable when the amount exceeds 500 USD."
+        ]
+      ],
+      "negated": [],
+      "uncertain": [],
+      "prose": true
+    },
+    "policies/access-control-policy.pdf": {
+      "relations": [
+        [
+          "Identity Provider",
+          "GOVERNED_BY",
+          "Access Control Policy"
+        ],
+        [
+          "Identity Provider",
+          "REQUIRES_APPROVAL_FROM",
+          "Change Advisory Board"
+        ]
+      ],
+      "sentences": [
+        [
+          "Identity Provider",
+          "GOVERNED_BY",
+          "Access Control Policy",
+          "The Access Control Policy governs the Identity Provider and every system that signs users in through it."
+        ],
+        [
+          "Identity Provider",
+          "REQUIRES_APPROVAL_FROM",
+          "Change Advisory Board",
+          "Changes to the Identity Provider require approval from the Change Advisory Board."
+        ]
+      ],
+      "negated": [],
+      "uncertain": [],
+      "prose": true
+    },
+    "policies/customer-data-privacy-policy.pdf": {
+      "relations": [
+        [
+          "Customer Master Database",
+          "GOVERNED_BY",
+          "Customer Data Privacy Policy"
+        ],
+        [
+          "CRM Platform",
+          "GOVERNED_BY",
+          "Customer Data Privacy Policy"
+        ],
+        [
+          "Customer Data Privacy Policy",
+          "CONSTRAINED_BY",
+          "GDPR"
+        ]
+      ],
+      "sentences": [
+        [
+          "Customer Master Database",
+          "GOVERNED_BY",
+          "Customer Data Privacy Policy",
+          "The Customer Data Privacy Policy covers the Customer Master Database and the CRM Platform."
+        ],
+        [
+          "CRM Platform",
+          "GOVERNED_BY",
+          "Customer Data Privacy Policy",
+          "The Customer Data Privacy Policy covers the Customer Master Database and the CRM Platform."
+        ],
+        [
+          "Customer Data Privacy Policy",
+          "CONSTRAINED_BY",
+          "GDPR",
+          "The Customer Data Privacy Policy is designed to meet GDPR."
+        ]
+      ],
+      "negated": [],
+      "uncertain": [],
+      "prose": true
+    },
+    "policies/payment-card-handling-policy.pdf": {
+      "relations": [
+        [
+          "Payment Gateway Adapter",
+          "GOVERNED_BY",
+          "Payment Card Handling Policy"
+        ],
+        [
+          "E-commerce Storefront",
+          "CONSTRAINED_BY",
+          "PCI DSS"
+        ]
+      ],
+      "sentences": [
+        [
+          "Payment Gateway Adapter",
+          "GOVERNED_BY",
+          "Payment Card Handling Policy",
+          "The Payment Gateway Adapter is governed by the Payment Card Handling Policy."
+        ],
+        [
+          "E-commerce Storefront",
+          "CONSTRAINED_BY",
+          "PCI DSS",
+          "The E-commerce Storefront is in scope of PCI DSS because it collects card details."
+        ]
+      ],
+      "negated": [],
+      "uncertain": [],
+      "prose": true
+    },
+    "policies/change-management-policy.pdf": {
+      "relations": [
+        [
+          "Engineering",
+          "GOVERNED_BY",
+          "Change Management Policy"
+        ],
+        [
+          "Payment Gateway Adapter",
+          "REQUIRES_APPROVAL_FROM",
+          "Change Advisory Board"
+        ]
+      ],
+      "sentences": [
+        [
+          "Engineering",
+          "GOVERNED_BY",
+          "Change Management Policy",
+          "All production changes in Engineering fall under the Change Management Policy."
+        ],
+        [
+          "Payment Gateway Adapter",
+          "REQUIRES_APPROVAL_FROM",
+          "Change Advisory Board",
+          "Changes to the Payment Gateway Adapter must be approved by the Change Advisory Board."
+        ]
+      ],
+      "negated": [],
+      "uncertain": [],
+      "prose": true
+    },
+    "contracts/enterprise-customer-billing-sla.pdf": {
+      "relations": [
+        [
+          "Invoicing",
+          "CONSTRAINED_BY",
+          "Enterprise Customer Billing SLA"
+        ]
+      ],
+      "sentences": [
+        [
+          "Invoicing",
+          "CONSTRAINED_BY",
+          "Enterprise Customer Billing SLA",
+          "Invoicing is bound by the Enterprise Customer Billing SLA."
+        ]
+      ],
+      "negated": [],
+      "uncertain": [],
+      "prose": true
+    },
+    "contracts/paylance-payment-services-agreement.pdf": {
+      "relations": [
+        [
+          "Paylance Payments",
+          "PROVIDES_SERVICE_TO",
+          "Payment Gateway Adapter"
+        ],
+        [
+          "Payment Gateway Adapter",
+          "CONSTRAINED_BY",
+          "Paylance Payment Services Agreement"
+        ]
+      ],
+      "sentences": [
+        [
+          "Paylance Payments",
+          "PROVIDES_SERVICE_TO",
+          "Payment Gateway Adapter",
+          "Paylance Payments provides card processing to the Payment Gateway Adapter."
+        ],
+        [
+          "Payment Gateway Adapter",
+          "CONSTRAINED_BY",
+          "Paylance Payment Services Agreement",
+          "The Payment Gateway Adapter is bound by the Paylance Payment Services Agreement."
+        ]
+      ],
+      "negated": [],
+      "uncertain": [],
+      "prose": true
+    },
+    "contracts/parcelwise-carrier-agreement.pdf": {
+      "relations": [
+        [
+          "Parcelwise Freight",
+          "PROVIDES_SERVICE_TO",
+          "Shipping Integration Hub"
+        ],
+        [
+          "Shipping Integration Hub",
+          "CONSTRAINED_BY",
+          "Parcelwise Carrier Agreement"
+        ]
+      ],
+      "sentences": [
+        [
+          "Parcelwise Freight",
+          "PROVIDES_SERVICE_TO",
+          "Shipping Integration Hub",
+          "Parcelwise Freight provides label printing and tracking to the Shipping Integration Hub."
+        ],
+        [
+          "Shipping Integration Hub",
+          "CONSTRAINED_BY",
+          "Parcelwise Carrier Agreement",
+          "The Shipping Integration Hub is bound by the Parcelwise Carrier Agreement."
+        ]
+      ],
+      "negated": [],
+      "uncertain": [],
+      "prose": true
+    },
+    "vendors/paylance-integration-notes.txt": {
+      "relations": [
+        [
+          "Payment Gateway Adapter",
+          "DEPENDS_ON",
+          "Paylance Payments"
+        ]
+      ],
+      "sentences": [
+        [
+          "Payment Gateway Adapter",
+          "DEPENDS_ON",
+          "Paylance Payments",
+          "The Payment Gateway Adapter calls Paylance Payments over a private link."
+        ]
+      ],
+      "negated": [],
+      "uncertain": [],
+      "prose": true
+    },
+    "architecture/commerce-platform-notes.md": {
+      "relations": [
+        [
+          "E-commerce Storefront",
+          "DEPENDS_ON",
+          "Order Management System"
+        ],
+        [
+          "E-commerce Storefront",
+          "DEPENDS_ON",
+          "Payment Gateway Adapter"
+        ],
+        [
+          "Pricing Engine",
+          "READS_FROM",
+          "Product Catalog Service"
+        ],
+        [
+          "Order Management System",
+          "WRITES_TO",
+          "Message Bus"
+        ],
+        [
+          "Warehouse Management System",
+          "OWNED_BY",
+          "Fulfilment Operations"
+        ],
+        [
+          "Inventory Replenishment",
+          "DEPENDS_ON",
+          "Inventory Management System"
+        ]
+      ],
+      "sentences": [
+        [
+          "E-commerce Storefront",
+          "DEPENDS_ON",
+          "Order Management System",
+          "The E-commerce Storefront depends on the Order Management System and the Payment Gateway Adapter."
+        ],
+        [
+          "E-commerce Storefront",
+          "DEPENDS_ON",
+          "Payment Gateway Adapter",
+          "The E-commerce Storefront depends on the Order Management System and the Payment Gateway Adapter."
+        ],
+        [
+          "Pricing Engine",
+          "READS_FROM",
+          "Product Catalog Service",
+          "The Pricing Engine reads list prices from the Product Catalog Service."
+        ],
+        [
+          "Order Management System",
+          "WRITES_TO",
+          "Message Bus",
+          "The Order Management System publishes order events to the Message Bus."
+        ],
+        [
+          "Warehouse Management System",
+          "OWNED_BY",
+          "Fulfilment Operations",
+          "The Warehouse Management System is run by Fulfilment Operations."
+        ],
+        [
+          "Inventory Replenishment",
+          "DEPENDS_ON",
+          "Inventory Management System",
+          "Inventory Replenishment runs on the Inventory Management System."
+        ]
+      ],
+      "negated": [],
+      "uncertain": [],
+      "prose": true
+    },
+    "architecture/people-systems-notes.md": {
+      "relations": [
+        [
+          "Payroll Run",
+          "DEPENDS_ON",
+          "Payroll System"
+        ],
+        [
+          "Payroll System",
+          "DEPENDS_ON",
+          "Paystream Payroll Services"
+        ],
+        [
+          "HR Information System",
+          "INTEGRATES_WITH",
+          "Payroll System"
+        ]
+      ],
+      "sentences": [
+        [
+          "Payroll Run",
+          "DEPENDS_ON",
+          "Payroll System",
+          "Payroll Run cannot complete without the Payroll System."
+        ],
+        [
+          "Payroll System",
+          "DEPENDS_ON",
+          "Paystream Payroll Services",
+          "The Payroll System relies on Paystream Payroll Services to file payments with banks."
+        ],
+        [
+          "HR Information System",
+          "INTEGRATES_WITH",
+          "Payroll System",
+          "The HR Information System synchronises with the Payroll System every night."
+        ]
+      ],
+      "negated": [],
+      "uncertain": [],
+      "prose": true
+    },
+    "architecture/support-tooling-notes.md": {
+      "relations": [
+        [
+          "Support Ticketing System",
+          "READS_FROM",
+          "CRM Platform"
+        ],
+        [
+          "Support Ticketing System",
+          "OWNED_BY",
+          "Support Operations"
+        ]
+      ],
+      "sentences": [
+        [
+          "Support Ticketing System",
+          "READS_FROM",
+          "CRM Platform",
+          "The Support Ticketing System reads customer profiles from the CRM Platform."
+        ],
+        [
+          "Support Ticketing System",
+          "OWNED_BY",
+          "Support Operations",
+          "The Support Ticketing System is owned by Support Operations."
+        ]
+      ],
+      "negated": [],
+      "uncertain": [],
+      "prose": true
+    },
+    "inventory/late-additions.csv": {
+      "relations": [],
+      "expect_review": [
+        "ambiguous_entity"
+      ]
+    }
+  }
+}

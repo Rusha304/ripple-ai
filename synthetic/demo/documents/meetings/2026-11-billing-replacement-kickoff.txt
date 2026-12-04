@@ -1,0 +1,17 @@
+Billing replacement kickoff (November)
+
+SYNTHETIC DATA - fictional company generated for the Ripple demo. Not real.
+
+Context
+
+Finance wants to replace the Legacy Billing System with a cloud billing platform during the next fiscal year.
+
+Changes to the Legacy Billing System must be approved by the Change Advisory Board.
+
+The Enterprise Customer Billing SLA requires invoices to be delivered within five days of month end.
+
+Risks raised
+
+Revenue Recognition depends on the Revenue Recognition Engine, which is in scope of SOX Financial Controls.
+
+Maybe the Data Lake also reads billing data, but this was not confirmed.

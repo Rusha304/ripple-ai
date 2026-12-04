@@ -1,0 +1,10 @@
+name,type,criticality,redundancy,owner,aliases,customer_facing,data_classification,record_source
+Order Management System,system,critical,partial,Commerce Engineering,OMS,,,SYNTHETIC
+E-commerce Storefront,application,critical,full,Commerce Engineering,Storefront,yes,,SYNTHETIC
+Customer Portal,application,high,partial,Commerce Engineering,,yes,,SYNTHETIC
+Product Catalog Service,api,high,full,Commerce Engineering,,,,SYNTHETIC
+Pricing Engine,api,high,partial,Commerce Engineering,,,,SYNTHETIC
+Returns Portal,application,medium,unknown,Commerce Engineering,,yes,,SYNTHETIC
+Inventory Management System,system,high,partial,Fulfilment Operations,,,,SYNTHETIC
+Warehouse Management System,system,high,unknown,Fulfilment Operations,WMS,,,SYNTHETIC
+Shipping Integration Hub,api,high,unknown,Fulfilment Operations,,,,SYNTHETIC

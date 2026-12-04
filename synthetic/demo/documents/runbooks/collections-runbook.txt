@@ -1,0 +1,11 @@
+Collections Runbook
+
+SYNTHETIC DATA - fictional company generated for the Ripple demo. Not real.
+
+Daily collections
+
+The Collections Workbench queries the Billing Database directly instead of going through the Billing API.
+
+Dunning and Collections uses the Collections Workbench for every overdue account.
+
+The Dunning Service sends reminder emails to the Email Notification Service.

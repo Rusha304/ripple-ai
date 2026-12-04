@@ -1,0 +1,117 @@
+{
+  "_note": "SYNTHETIC DATA - fictional company generated for the Ripple demo. Not real.",
+  "title": "Kestrel Ridge Retail - commerce integration map",
+  "relationships": [
+    {
+      "source": "E-commerce Storefront",
+      "relation": "DEPENDS_ON",
+      "target": "Order Management System",
+      "strength": 1.0,
+      "criticality": "critical"
+    },
+    {
+      "source": "E-commerce Storefront",
+      "relation": "USES",
+      "target": "Product Catalog Service",
+      "strength": 0.9,
+      "criticality": "high"
+    },
+    {
+      "source": "E-commerce Storefront",
+      "relation": "USES",
+      "target": "Pricing Engine",
+      "strength": 0.9,
+      "criticality": "high"
+    },
+    {
+      "source": "E-commerce Storefront",
+      "relation": "DEPENDS_ON",
+      "target": "Payment Gateway Adapter",
+      "strength": 1.0,
+      "criticality": "critical"
+    },
+    {
+      "source": "E-commerce Storefront",
+      "relation": "USES",
+      "target": "Fraud Screening Service",
+      "strength": 0.7
+    },
+    {
+      "source": "Order Management System",
+      "relation": "DEPENDS_ON",
+      "target": "Inventory Management System",
+      "strength": 0.9,
+      "criticality": "high"
+    },
+    {
+      "source": "Order Management System",
+      "relation": "WRITES_TO",
+      "target": "Billing API",
+      "strength": 0.8,
+      "criticality": "high"
+    },
+    {
+      "source": "Order Management System",
+      "relation": "READS_FROM",
+      "target": "Customer Master Database",
+      "strength": 0.9
+    },
+    {
+      "source": "Order Management System",
+      "relation": "USES",
+      "target": "Tax Calculation Service",
+      "strength": 0.7
+    },
+    {
+      "source": "Pricing Engine",
+      "relation": "READS_FROM",
+      "target": "Product Catalog Service",
+      "strength": 0.9
+    },
+    {
+      "source": "Inventory Management System",
+      "relation": "INTEGRATES_WITH",
+      "target": "Warehouse Management System",
+      "strength": 0.8,
+      "criticality": "high"
+    },
+    {
+      "source": "Warehouse Management System",
+      "relation": "DEPENDS_ON",
+      "target": "Shipping Integration Hub",
+      "strength": 0.8,
+      "criticality": "high"
+    },
+    {
+      "source": "Shipping Integration Hub",
+      "relation": "DEPENDS_ON",
+      "target": "Parcelwise Freight",
+      "strength": 0.9,
+      "criticality": "high"
+    },
+    {
+      "source": "Returns Portal",
+      "relation": "USES",
+      "target": "Order Management System",
+      "strength": 0.8
+    },
+    {
+      "source": "Returns Portal",
+      "relation": "USES",
+      "target": "Refund Service",
+      "strength": 0.7
+    },
+    {
+      "source": "Customer Portal",
+      "relation": "USES",
+      "target": "Order Management System",
+      "strength": 0.7
+    },
+    {
+      "source": "Customer Portal",
+      "relation": "READS_FROM",
+      "target": "Customer Master Database",
+      "strength": 0.8
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+name,type,criticality,redundancy,owner,record_source
+Paylance Payments,vendor,critical,none,Payments Engineering,SYNTHETIC
+Taxonomy Tax Cloud,vendor,high,unknown,Tax Team,SYNTHETIC
+Parcelwise Freight,vendor,high,partial,Fulfilment Operations,SYNTHETIC
+Paystream Payroll Services,vendor,critical,none,People Systems Team,SYNTHETIC

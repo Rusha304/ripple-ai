@@ -1,0 +1,12 @@
+source,relation,target,strength,criticality,record_source
+Finance ETL Pipeline,READS_FROM,Billing Database,1.0,high,SYNTHETIC
+Finance ETL Pipeline,WRITES_TO,Financial Reporting Warehouse,1.0,high,SYNTHETIC
+Finance ETL Pipeline,READS_FROM,General Ledger,0.9,,SYNTHETIC
+Revenue Recognition Engine,READS_FROM,Billing Database,0.9,high,SYNTHETIC
+Revenue Recognition Engine,WRITES_TO,General Ledger,0.9,high,SYNTHETIC
+Expense Management App,WRITES_TO,General Ledger,0.7,,SYNTHETIC
+Payroll System,WRITES_TO,General Ledger,0.8,,SYNTHETIC
+Collections Workbench,READS_FROM,Accounts Receivable Ledger,0.9,,SYNTHETIC
+Legacy Billing System,WRITES_TO,Accounts Receivable Ledger,0.9,high,SYNTHETIC
+Data Lake,READS_FROM,Financial Reporting Warehouse,0.5,,SYNTHETIC
+Data Lake,READS_FROM,Customer Master Database,0.6,,SYNTHETIC

@@ -1,0 +1,25 @@
+name,type,owner,record_source
+Finance,department,,SYNTHETIC
+Engineering,department,,SYNTHETIC
+Sales,department,,SYNTHETIC
+Marketing,department,,SYNTHETIC
+Operations,department,,SYNTHETIC
+Compliance,department,,SYNTHETIC
+Human Resources,department,,SYNTHETIC
+Customer Support,department,,SYNTHETIC
+Billing Platform Team,team,Engineering,SYNTHETIC
+Payments Engineering,team,Engineering,SYNTHETIC
+Data Platform Team,team,Engineering,SYNTHETIC
+Infrastructure Team,team,Engineering,SYNTHETIC
+Commerce Engineering,team,Engineering,SYNTHETIC
+Change Advisory Board,team,Engineering,SYNTHETIC
+Accounts Receivable,team,Finance,SYNTHETIC
+Financial Reporting Team,team,Finance,SYNTHETIC
+Tax Team,team,Finance,SYNTHETIC
+Revenue Operations,team,Sales,SYNTHETIC
+Marketing Operations,team,Marketing,SYNTHETIC
+Fulfilment Operations,team,Operations,SYNTHETIC
+Privacy Office,team,Compliance,SYNTHETIC
+Internal Audit,team,Compliance,SYNTHETIC
+People Systems Team,team,Human Resources,SYNTHETIC
+Support Operations,team,Customer Support,SYNTHETIC
