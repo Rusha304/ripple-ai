@@ -389,7 +389,7 @@ class ReviewRepository:
             )
             return int(res.inserted_primary_key[0])  # type: ignore[index]
 
-    def list(
+    def list_all(
         self, status: str | None = "open", kind: str | None = None, limit: int = 200
     ) -> list[dict[str, Any]]:
         with read_tx(self.engine) as conn:
@@ -784,7 +784,7 @@ class AuditRepository:
                 )
             )
 
-    def list(
+    def list_all(
         self,
         *,
         object_type: str | None = None,
