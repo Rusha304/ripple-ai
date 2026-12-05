@@ -18,7 +18,7 @@ import hashlib
 import io
 import json
 import zipfile
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -39,7 +39,8 @@ from synthetic.enterprise import (
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "demo" / "documents"
 DEV = ROOT.parent / "evaluation" / "dev"
-FIXED_DATE = datetime(2026, 11, 30, 9, 0, 0)
+# timezone-aware: fpdf2 stamps a naive date with the machine's local offset
+FIXED_DATE = datetime(2026, 11, 30, 9, 0, 0, tzinfo=UTC)
 
 _SYSTEM_FILES = {
     "inventory/billing-and-payments-systems.csv": {"Billing Platform Team", "Payments Engineering"},
